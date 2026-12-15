@@ -4,10 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, Move3D, Sparkles } from 'lucide-react';
 import type { Category } from '@/types';
+import { resolveCategoryImage } from '@/lib/category-image';
 
 export function ShowroomScene({ categories }: { categories: Category[] }) {
-  const departments = categories.filter((category) => category.isActive !== false).slice(0, 6);
-
   return (
     <section className="showroom-scene relative isolate overflow-hidden rounded-[2rem] border border-white/10">
       <div className="showroom-scene__glow" />
@@ -84,15 +83,13 @@ export function ShowroomDepartments({ categories }: { categories: Category[] }) 
           href={`/shop?category=${encodeURIComponent(category.slug)}`}
           className="showroom-department group relative min-h-[210px] overflow-hidden rounded-2xl border border-white/10 bg-[#24112F] p-5 sm:min-h-[260px] sm:p-7"
         >
-          {category.imageUrl && (
-            <Image
-              src={category.imageUrl}
+          <Image
+              src={resolveCategoryImage(category, 700)}
               alt=""
               fill
               sizes="(max-width: 768px) 50vw, 33vw"
               className="object-cover opacity-45 transition duration-700 group-hover:scale-110 group-hover:opacity-60"
             />
-          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#140A1F] via-[#140A1F]/35 to-transparent" />
           <span className="relative z-10 text-[10px] font-semibold tracking-[0.24em] text-[#F4A261]">
             FLOOR {String(index + 1).padStart(2, '0')}
