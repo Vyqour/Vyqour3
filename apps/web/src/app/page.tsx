@@ -50,7 +50,7 @@ export default async function HomePage() {
                 <Link
                   key={c.id}
                   href={`/shop?collection=${c.slug}`}
-                  className="group relative min-h-[200px] overflow-hidden rounded-2xl border border-white/10"
+                  className="glass-hover group relative min-h-[200px] overflow-hidden rounded-2xl border border-white/10"
                 >
                   <Image
                     src={src}
