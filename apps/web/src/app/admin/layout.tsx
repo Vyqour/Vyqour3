@@ -34,48 +34,31 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       router.replace(`/login?next=${next}`);
       return;
     }
-    if (!['ADMIN', 'SUPER_ADMIN', 'SUPPORT'].includes(user.role)) {
-      router.replace('/account');
-    }
+    if (!['ADMIN', 'SUPER_ADMIN', 'SUPPORT'].includes(user.role)) router.replace('/account');
   }, [user, hydrated, router, pathname]);
 
   if (!hydrated || !user || !['ADMIN', 'SUPER_ADMIN', 'SUPPORT'].includes(user.role)) {
-    return (
-      <div className="flex justify-center py-24">
-        <Spinner />
-      </div>
-    );
+    return <div className="flex justify-center py-24"><Spinner /></div>;
   }
 
   return (
-    <div className="container-px py-8 md:py-10">
+    <div className="admin-theme container-px py-8 md:py-10">
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary-glow">Admin</p>
           <h1 className="mt-1 text-2xl font-medium">VYQOUR Console</h1>
         </div>
-        <Link href="/" className="text-sm text-muted-foreground hover:text-white">
-          ← Storefront
-        </Link>
+        <Link href="/" className="text-sm text-muted-foreground hover:text-white">← Storefront</Link>
       </div>
       <div className="grid gap-8 lg:grid-cols-[200px_1fr]">
         <nav className="flex gap-2 overflow-x-auto lg:flex-col">
           {links.map((l) => {
-            const active =
-              l.href === '/admin' ? pathname === '/admin' : pathname === l.href || pathname.startsWith(`${l.href}/`);
+            const active = l.href === '/admin' ? pathname === '/admin' : pathname === l.href || pathname.startsWith(`${l.href}/`);
             return (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={cn(
-                  'rounded-full px-4 py-2 text-sm whitespace-nowrap',
-                  active
-                    ? 'bg-primary text-white'
-                    : 'text-muted-foreground hover:bg-white/5 hover:text-white',
-                )}
-              >
-                {l.label}
-              </Link>
+              <Link key={l.href} href={l.href} className={cn(
+                'rounded-full px-4 py-2 text-sm whitespace-nowrap',
+                active ? 'bg-primary text-white' : 'text-muted-foreground hover:bg-white/5 hover:text-white',
+              )}>{l.label}</Link>
             );
           })}
         </nav>
