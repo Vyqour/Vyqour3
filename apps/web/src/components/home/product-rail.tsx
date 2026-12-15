@@ -23,7 +23,9 @@ export function ProductRail({
   if (!products?.length) return null;
 
   const slide = (direction: number) => {
-    railRef.current?.scrollBy({ left: direction * Math.max(280, railRef.current.clientWidth * 0.78), behavior: 'smooth' });
+    const rail = railRef.current;
+    if (!rail) return;
+    rail.scrollBy({ left: direction * Math.max(280, rail.clientWidth * 0.78), behavior: 'smooth' });
   };
 
   return (
