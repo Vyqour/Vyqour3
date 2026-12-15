@@ -40,6 +40,7 @@ function HeroGarment({ color, trim }: { color: string; trim: string }) {
 }
 
 export function Hero() {
+  const splineHeroUrl = process.env.NEXT_PUBLIC_VYQOUR_SPLINE_HERO_URL;
   const [finish, setFinish] = useState(finishes[0]);
 
   return (
@@ -85,7 +86,7 @@ export function Hero() {
               <Link href="/shop">Find Your Style <ArrowRight className="h-4 w-4" /></Link>
             </Button>
             <Button asChild variant="secondary" size="lg">
-              <Link href="/collections">Explore Drops</Link>
+              <Link href="/showroom">Enter 3D Showroom <Rotate3D className="h-4 w-4" /></Link>
             </Button>
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-xs text-white/50">
@@ -103,7 +104,11 @@ export function Hero() {
         >
           <div className="hero-product-glass relative overflow-hidden rounded-[2rem]">
             <div className="hero-product-grid" />
-            <HeroGarment color={finish.color} trim={finish.trim} />
+            {splineHeroUrl ? (
+              <iframe src={splineHeroUrl} title="VYQOUR interactive 3D fashion model" className="hero-spline-embed" allow="autoplay; fullscreen" allowFullScreen loading="eager" />
+            ) : (
+              <HeroGarment color={finish.color} trim={finish.trim} />
+            )}
             <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between p-5 sm:p-7">
               <span className="rounded-full border border-white/15 bg-black/25 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/80 backdrop-blur-xl">SS26 · Signature drop</span>
               <span className="text-[10px] font-bold tracking-[0.3em] text-white/75">VYQOUR®</span>
@@ -114,7 +119,7 @@ export function Hero() {
                 <h2 className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl">Identity Heavy Hoodie</h2>
                 <p className="mt-1 text-xs text-white/55">450 GSM · Sculpted 3D preview</p>
               </div>
-              <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/30 p-2 backdrop-blur-xl" aria-label="Choose hoodie colour">
+              {!splineHeroUrl && <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/30 p-2 backdrop-blur-xl" aria-label="Choose hoodie colour">
                 {finishes.map((item) => (
                   <button
                     key={item.name}
@@ -128,7 +133,7 @@ export function Hero() {
                   />
                 ))}
                 <span className="ml-1 hidden text-[9px] uppercase tracking-wider text-white/55 sm:inline"><Rotate3D className="mr-1 inline h-3 w-3" /> Rotate</span>
-              </div>
+              </div>}
             </div>
           </div>
           <div className="hero-float-note absolute -left-4 top-[28%] z-30 hidden items-center gap-2 rounded-full border border-white/15 bg-[#1a0d27]/75 px-4 py-2 text-[10px] text-white/80 shadow-2xl backdrop-blur-xl sm:flex">
