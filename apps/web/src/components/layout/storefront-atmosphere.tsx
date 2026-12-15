@@ -9,7 +9,7 @@ export function StorefrontAtmosphere() {
   useEffect(() => {
     if (pathname?.startsWith('/admin')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+    
 
     let frame = 0;
     let x = window.innerWidth * 0.5;
@@ -24,9 +24,9 @@ export function StorefrontAtmosphere() {
       y = event.clientY;
       if (!frame) frame = window.requestAnimationFrame(update);
     };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    const onTouchMove = (event: TouchEvent) => {\n      const touch = event.touches[0];\n      if (!touch) return;\n      x = touch.clientX;\n      y = touch.clientY;\n      if (!frame) frame = window.requestAnimationFrame(update);\n    };\n    window.addEventListener('pointermove', onPointerMove, { passive: true });\n    window.addEventListener('touchstart', onTouchMove, { passive: true });\n    window.addEventListener('touchmove', onTouchMove, { passive: true });
     return () => {
-      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointermove', onPointerMove);\n      window.removeEventListener('touchstart', onTouchMove);\n      window.removeEventListener('touchmove', onTouchMove);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [pathname]);
