@@ -1,122 +1,138 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Rotate3D, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export function Hero() {
-  return (
-    <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-hero-glow" />
-      <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-primary/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-secondary/10 blur-[100px]" />
+const finishes = [
+  { name: 'Obsidian', color: '#21182d', trim: '#B99AE8' },
+  { name: 'Royal violet', color: '#48216a', trim: '#D9B9FF' },
+  { name: 'Crimson', color: '#642033', trim: '#F4A261' },
+];
 
-      <div className="container-px relative grid min-h-[88vh] items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
-        <div>
+function HeroGarment({ color, trim }: { color: string; trim: string }) {
+  return (
+    <div className="hero-garment-wrap" aria-label="Interactive 3D hoodie mockup">
+      <div className="hero-garment-orbit hero-garment-orbit-one" />
+      <div className="hero-garment-orbit hero-garment-orbit-two" />
+      <div className="hero-garment-shadow" />
+      <div className="hero-hoodie" style={{ '--hoodie-color': color, '--hoodie-trim': trim } as React.CSSProperties}>
+        <div className="hero-hoodie-hood" />
+        <div className="hero-hoodie-body">
+          <div className="hero-hoodie-seam hero-hoodie-seam-left" />
+          <div className="hero-hoodie-seam hero-hoodie-seam-right" />
+          <div className="hero-hoodie-logo">VQ</div>
+          <div className="hero-hoodie-pocket" />
+          <div className="hero-hoodie-cord hero-hoodie-cord-left" />
+          <div className="hero-hoodie-cord hero-hoodie-cord-right" />
+        </div>
+        <div className="hero-hoodie-sleeve hero-hoodie-sleeve-left" />
+        <div className="hero-hoodie-sleeve hero-hoodie-sleeve-right" />
+        <div className="hero-hoodie-cuff hero-hoodie-cuff-left" />
+        <div className="hero-hoodie-cuff hero-hoodie-cuff-right" />
+      </div>
+      <div className="hero-stage-label"><span /> 3D PRODUCT PREVIEW</div>
+      <div className="hero-stage-index">VQ / 026</div>
+    </div>
+  );
+}
+
+export function Hero() {
+  const [finish, setFinish] = useState(finishes[0]);
+
+  return (
+    <section className="hero-immersive relative overflow-hidden">
+      <div className="hero-ambient hero-ambient-purple" />
+      <div className="hero-ambient hero-ambient-orange" />
+      <div className="container-px relative grid min-h-[88vh] items-center gap-8 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-4 lg:py-20">
+        <div className="relative z-10 max-w-xl">
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-primary-glow"
+            className="mb-5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#F4A261]"
           >
-            Modern Fashion & Lifestyle Brand · India
+            <span className="h-px w-8 bg-[#F4A261]" />
+            Modern fashion · India
           </motion.p>
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.05 }}
-            className="text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
+            transition={{ delay: 0.08, duration: 0.7 }}
+            className="hero-title text-5xl font-semibold leading-[0.92] tracking-[-0.065em] sm:text-6xl lg:text-7xl xl:text-[5.8rem]"
           >
             Wear Your
             <br />
-            <span className="text-gradient">Identity.</span>
+            <span className="hero-title-metal">Identity.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12 }}
-            className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground"
+            transition={{ delay: 0.16 }}
+            className="mt-7 max-w-md text-sm leading-7 text-white/65 sm:text-base"
           >
-            Wear what feels like you. From everyday favourites to standout pieces, VYQOUR is made for your style, your confidence, and your story.
+            Pieces with presence. Built around your style, your confidence, and your story.
+            Explore the next dimension of VYQOUR.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.18 }}
+            transition={{ delay: 0.22 }}
             className="mt-8 flex flex-wrap gap-3"
           >
             <Button asChild size="lg">
-              <Link href="/shop">
-                Find Your Style <ArrowRight className="h-4 w-4" />
-              </Link>
+              <Link href="/shop">Find Your Style <ArrowRight className="h-4 w-4" /></Link>
             </Button>
             <Button asChild variant="secondary" size="lg">
               <Link href="/collections">Explore Drops</Link>
             </Button>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="mt-12 flex gap-8 text-sm text-muted-foreground"
-          >
-            <div>
-              <p className="text-xl font-medium text-white">240–450</p>
-              <p>GSM fabrics</p>
-            </div>
-            <div>
-              <p className="text-xl font-medium text-white">499+</p>
-              <p>Free shipping</p>
-            </div>
-            <div>
-              <p className="text-xl font-medium text-white">COD</p>
-              <p>Available</p>
-            </div>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-xs text-white/50">
+            <span><strong className="mr-1.5 text-lg font-semibold text-white">240–450</strong> GSM fabrics</span>
+            <span><strong className="mr-1.5 text-lg font-semibold text-white">₹499+</strong> Free shipping</span>
+            <span><strong className="mr-1.5 text-lg font-semibold text-white">COD</strong> Available</span>
           </motion.div>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.15, duration: 0.6 }}
-          className="relative mx-auto aspect-[4/5] w-full max-w-md"
+          initial={{ opacity: 0, scale: 0.92, rotateY: -8 }}
+          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+          transition={{ delay: 0.12, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+          className="relative mx-auto w-full max-w-[610px]"
         >
-          <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-primary/40 via-transparent to-secondary/30 blur-2xl" />
-          <div className="glass relative h-full overflow-hidden rounded-[2rem] bg-card-shine">
-            <Image
-              src="https://images.unsplash.com/photo-1499972777470-6a932ea55420?auto=format&fit=crop&w=1200&q=85"
-              alt="Black streetwear hoodie editorial photograph"
-              fill
-              priority
-              unoptimized
-              sizes="(max-width: 768px) 100vw, 448px"
-              className="object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-black/80" />
-            <div className="absolute inset-x-0 top-0 flex items-start justify-between p-6 sm:p-8">
-              <span className="rounded-full border border-white/25 bg-black/20 px-3 py-1 text-[10px] uppercase tracking-wider text-white backdrop-blur-sm">
-                SS26 Drop
-              </span>
-              <span className="bg-primary/80 px-2 py-1 text-xs font-medium tracking-wide text-white">
-                VYQOUR
-              </span>
+          <div className="hero-product-glass relative overflow-hidden rounded-[2rem]">
+            <div className="hero-product-grid" />
+            <HeroGarment color={finish.color} trim={finish.trim} />
+            <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between p-5 sm:p-7">
+              <span className="rounded-full border border-white/15 bg-black/25 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/80 backdrop-blur-xl">SS26 · Signature drop</span>
+              <span className="text-[10px] font-bold tracking-[0.3em] text-white/75">VYQOUR®</span>
             </div>
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <p className="text-xs font-medium uppercase tracking-[0.25em] text-white/75">
-                Wear Your Identity
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                Identity Heavy Hoodie
-              </h2>
-              <p className="mt-2 text-sm text-white/80">450 GSM · Built for your style</p>
-              <Link
-                href="/shop"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-white underline decoration-white/60 underline-offset-4 transition hover:decoration-white"
-              >
-                Explore the drop <ArrowRight className="h-4 w-4" />
-              </Link>
+            <div className="absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-end justify-between gap-4 p-5 sm:p-7">
+              <div>
+                <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#F4A261]">Customise the finish</p>
+                <h2 className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl">Identity Heavy Hoodie</h2>
+                <p className="mt-1 text-xs text-white/55">450 GSM · Sculpted 3D preview</p>
+              </div>
+              <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/30 p-2 backdrop-blur-xl" aria-label="Choose hoodie colour">
+                {finishes.map((item) => (
+                  <button
+                    key={item.name}
+                    type="button"
+                    onClick={() => setFinish(item)}
+                    aria-label={item.name}
+                    aria-pressed={finish.name === item.name}
+                    title={item.name}
+                    className={`h-6 w-6 rounded-full border-2 transition ${finish.name === item.name ? 'scale-110 border-white shadow-[0_0_14px_rgba(255,255,255,.55)]' : 'border-white/25'}`}
+                    style={{ backgroundColor: item.color }}
+                  />
+                ))}
+                <span className="ml-1 hidden text-[9px] uppercase tracking-wider text-white/55 sm:inline"><Rotate3D className="mr-1 inline h-3 w-3" /> Rotate</span>
+              </div>
             </div>
+          </div>
+          <div className="hero-float-note absolute -left-4 top-[28%] z-30 hidden items-center gap-2 rounded-full border border-white/15 bg-[#1a0d27]/75 px-4 py-2 text-[10px] text-white/80 shadow-2xl backdrop-blur-xl sm:flex">
+            <Sparkles className="h-3.5 w-3.5 text-[#F4A261]" /> Made to stand apart
           </div>
         </motion.div>
       </div>
