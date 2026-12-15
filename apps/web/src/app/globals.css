@@ -198,3 +198,5 @@ body:has(.admin-theme) .storefront-atmosphere { display: none; }
 .feed-glass-card { border:1px solid rgba(255,255,255,.13); background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(100,37,168,.1) 52%,rgba(217,107,39,.08)); box-shadow:0 16px 38px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1); backdrop-filter:blur(18px); transition:transform .35s,box-shadow .35s,border-color .35s; }.feed-glass-card:hover{transform:translateY(-5px) scale(1.015);border-color:rgba(244,162,97,.42);box-shadow:0 24px 48px rgba(0,0,0,.4),0 0 26px rgba(100,37,168,.16)}
 @media(max-width:767px){.hero-product-glass{min-height:500px;height:520px}.hero-hoodie{transform:scale(.83) rotateY(-18deg) rotateX(5deg)}.hero-garment-orbit{width:330px;height:330px}.hero-garment-orbit-two{width:280px;height:280px}.hero-stage-label,.hero-stage-index{bottom:19%}}
 @media(prefers-reduced-motion:reduce){.hero-immersive::before,.hero-hoodie,.hero-float-note{animation:none}}
+
+.hero-spline-embed{position:absolute;inset:0;z-index:5;width:100%;height:100%;border:0;background:transparent}
