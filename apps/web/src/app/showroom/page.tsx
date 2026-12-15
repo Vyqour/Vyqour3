@@ -17,7 +17,7 @@ export default async function ShowroomPage() {
 
   return (
     <div className="container-px space-y-16 py-8 md:py-12">
-      <ShowroomScene categories={categories || []} />
+      <ShowroomScene />
       <section>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
