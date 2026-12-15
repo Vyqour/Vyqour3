@@ -1,7 +1,7 @@
 import { ProductRail } from '@/components/home/product-rail';
 import { ShowroomDepartments, ShowroomScene } from '@/components/showroom/showroom-scene';
 import { serverFetch } from '@/lib/server-api';
-import type { Category, Product } from '@/types';
+import type { Category, Paginated, Product } from '@/types';
 
 export const metadata = {
   title: 'Virtual Showroom',
@@ -9,14 +9,10 @@ export const metadata = {
 };
 
 export default async function ShowroomPage() {
-  const [categories, home] = await Promise.all([
+  const [categories, latest, home] = await Promise.all([
     serverFetch<Category[]>('/categories'),
-    serverFetch<{
-      featured: Product[];
-      newArrivals: Product[];
-      trending: Product[];
-      bestSellers: Product[];
-    }>('/products/home'),
+    serverFetch<Paginated<Product>>('/products?limit=8&sortBy=newest'),
+    serverFetch<{ featured: Product[] }>('/products/home'),
   ]);
 
   return (
@@ -37,7 +33,7 @@ export default async function ShowroomPage() {
         title="New arrivals"
         description="Newly published products appear here automatically. No 3D model upload is required."
         href="/shop?newArrival=true"
-        products={home?.newArrivals || []}
+        products={latest?.data || []}
       />
       <ProductRail
         eyebrow="VYQOUR selection"
