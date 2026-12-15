@@ -9,24 +9,37 @@ export function StorefrontAtmosphere() {
   useEffect(() => {
     if (pathname?.startsWith('/admin')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    
 
     let frame = 0;
     let x = window.innerWidth * 0.5;
     let y = window.innerHeight * 0.35;
+
     const update = () => {
       document.documentElement.style.setProperty('--pointer-x', `${x}px`);
       document.documentElement.style.setProperty('--pointer-y', `${y}px`);
       frame = 0;
     };
-    const onPointerMove = (event: PointerEvent) => {
-      x = event.clientX;
-      y = event.clientY;
+
+    const queueUpdate = (nextX: number, nextY: number) => {
+      x = nextX;
+      y = nextY;
       if (!frame) frame = window.requestAnimationFrame(update);
     };
-    const onTouchMove = (event: TouchEvent) => {\n      const touch = event.touches[0];\n      if (!touch) return;\n      x = touch.clientX;\n      y = touch.clientY;\n      if (!frame) frame = window.requestAnimationFrame(update);\n    };\n    window.addEventListener('pointermove', onPointerMove, { passive: true });\n    window.addEventListener('touchstart', onTouchMove, { passive: true });\n    window.addEventListener('touchmove', onTouchMove, { passive: true });
+
+    const onPointerMove = (event: PointerEvent) => queueUpdate(event.clientX, event.clientY);
+    const onTouchMove = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (touch) queueUpdate(touch.clientX, touch.clientY);
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('touchstart', onTouchMove, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+
     return () => {
-      window.removeEventListener('pointermove', onPointerMove);\n      window.removeEventListener('touchstart', onTouchMove);\n      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('touchstart', onTouchMove);
+      window.removeEventListener('touchmove', onTouchMove);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [pathname]);
