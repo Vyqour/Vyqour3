@@ -28,6 +28,13 @@ export default async function HomePage() {
     <>
       <Hero />
       <CategoriesGrid categories={categories || []} />
+      <section className="container-px pt-10">
+        <Link href="/showroom" className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-[#32104F] via-[#21102D] to-[#4B1C35] p-7 shadow-2xl transition hover:-translate-y-1 hover:border-[#F4A261]/40 sm:flex-row sm:items-center sm:p-10">
+          <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full bg-[#6425A8]/35 blur-3xl" />
+          <div className="relative"><p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#F4A261]">Step inside VYQOUR</p><h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">Explore the virtual showroom</h2><p className="mt-2 max-w-xl text-sm text-white/60">Discover departments in an immersive fashion space, then shop products the usual way.</p></div>
+          <span className="relative inline-flex shrink-0 items-center gap-2 rounded-full bg-[#D96B27] px-5 py-3 text-sm font-semibold text-[#24102F] transition group-hover:bg-[#F4A261]">Enter showroom <span aria-hidden="true">↗</span></span>
+        </Link>
+      </section>
       {collections.length > 0 && (
         <section className="container-px section-pad pt-0">
           <SectionHeader
