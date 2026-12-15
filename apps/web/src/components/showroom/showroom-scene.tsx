@@ -6,7 +6,7 @@ import { ArrowDownRight, ArrowUpRight, Move3D, Sparkles } from 'lucide-react';
 import type { Category } from '@/types';
 import { resolveCategoryImage } from '@/lib/category-image';
 
-export function ShowroomScene({ categories }: { categories: Category[] }) {
+export function ShowroomScene() {
   return (
     <section className="showroom-scene relative isolate overflow-hidden rounded-[2rem] border border-white/10">
       <div className="showroom-scene__glow" />
