@@ -8,10 +8,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-white hover:bg-primary-glow hover:shadow-glow',
-        secondary: 'border border-white/15 bg-white/5 text-white hover:bg-white/10 hover:border-white/30',
+        default: 'bg-gradient-to-r from-primary via-secondary to-destructive text-white shadow-glow hover:brightness-110 hover:shadow-glow',
+        secondary: 'border border-white/15 bg-gradient-to-r from-primary/80 via-secondary/80 to-destructive/80 text-white hover:brightness-110 hover:border-white/30',
         ghost: 'text-muted-foreground hover:bg-white/5 hover:text-white',
-        outline: 'border border-primary/50 text-white hover:bg-primary/20',
+        outline: 'border border-primary/50 bg-gradient-to-r from-primary/25 via-secondary/20 to-destructive/25 text-white hover:brightness-125',
         destructive: 'bg-destructive text-white hover:bg-red-600',
         link: 'text-primary-glow underline-offset-4 hover:underline rounded-none',
       },
