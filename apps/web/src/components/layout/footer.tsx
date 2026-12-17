@@ -121,7 +121,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-3 border-t border-white/5 pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} VYQOUR. All rights reserved.</p>
-          <p>Crafted in India · Prices are in Indian Rupees (₹)</p>
+          <p>Crafted in India · Made for individuality. Worn with confidence.</p>
         </div>
       </div>
     </footer>

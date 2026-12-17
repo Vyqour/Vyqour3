@@ -1,125 +1,93 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function Hero() {
-  return (
-    <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-hero-glow" />
-      <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-primary/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-secondary/10 blur-[100px]" />
+  const reduceMotion = useReducedMotion();
 
-      <div className="container-px relative grid min-h-[88vh] items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
-        <div>
+  return (
+    <section className="hero-editorial relative isolate overflow-hidden">
+      <div className="hero-editorial-glow" aria-hidden="true" />
+      <div className="container-px relative grid min-h-[min(790px,calc(100svh-5rem))] items-center gap-8 py-16 sm:py-20 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
+        <div className="hero-copy relative z-20 max-w-3xl">
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-primary-glow"
+            transition={{ duration: 0.55 }}
+            className="mb-7 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.34em] text-white/90 sm:text-xs"
           >
-            Modern Fashion & Lifestyle Brand · India
+            <span className="h-px w-9 bg-white" />
+            VYQOUR / THE NEW EXPRESSION
           </motion.p>
+
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.05 }}
-            className="text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
+            transition={{ delay: reduceMotion ? 0 : 0.12, duration: 0.7 }}
+            className="max-w-[850px] text-[clamp(3.7rem,9vw,8.7rem)] font-black uppercase leading-[0.82] tracking-[-0.085em]"
           >
-            Wear Your
-            <br />
-            <span className="text-gradient">Identity.</span>
+            <span className="block text-[#24102F]">WEAR YOUR</span>
+            <span className="hero-identity block">IDENTITY.</span>
           </motion.h1>
+
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12 }}
-            className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground"
+            transition={{ delay: reduceMotion ? 0 : 0.28, duration: 0.65 }}
+            className="mt-8 max-w-lg text-sm font-medium uppercase leading-7 tracking-[0.12em] text-white/95 sm:text-base sm:leading-8"
           >
-            Wear what feels like you. From everyday favourites to standout pieces, VYQOUR is made for your style, your confidence, and your story.
+            VYQOUR IS MORE THAN WHAT YOU WEAR. IT IS YOUR ATTITUDE, YOUR
+            ENERGY, AND YOUR WAY OF BEING SEEN. FIND YOUR FIT. MAKE IT YOURS.
           </motion.p>
+
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.18 }}
-            className="mt-8 flex flex-wrap gap-3"
+            transition={{ delay: reduceMotion ? 0 : 0.42, duration: 0.65 }}
+            className="mt-9 flex flex-wrap gap-3"
           >
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="hero-cta">
               <Link href="/shop">
-                Find Your Style <ArrowRight className="h-4 w-4" />
+                EXPLORE THE COLLECTION <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Button>
-            <Button asChild variant="secondary" size="lg">
-              <Link href="/collections">Explore Drops</Link>
+            <Button asChild size="lg" variant="secondary" className="hero-cta-secondary">
+              <Link href="/collections">DISCOVER VYQOUR</Link>
             </Button>
           </motion.div>
+
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="mt-12 flex gap-8 text-sm text-muted-foreground"
+            transition={{ delay: reduceMotion ? 0 : 0.65, duration: 0.7 }}
+            className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/90 sm:text-xs"
           >
-            <div>
-              <p className="text-xl font-medium text-white">240–450</p>
-              <p>GSM fabrics</p>
-            </div>
-            <div>
-              <p className="text-xl font-medium text-white">499+</p>
-              <p>Free shipping</p>
-            </div>
-            <div>
-              <p className="text-xl font-medium text-white">COD</p>
-              <p>Available</p>
-            </div>
+            <span>BUILT FOR EXPRESSION</span>
+            <span className="hidden h-4 w-px bg-white/50 sm:block" />
+            <span>MADE TO STAND OUT</span>
           </motion.div>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.15, duration: 0.6 }}
-          className="relative mx-auto aspect-[4/5] w-full max-w-md"
+          initial={reduceMotion ? false : { opacity: 0, x: 150, scale: 0.97 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ delay: reduceMotion ? 0 : 0.18, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="hero-model-wrap pointer-events-none relative z-10 mx-auto h-[390px] w-full max-w-[620px] sm:h-[540px] lg:absolute lg:bottom-0 lg:right-[-2%] lg:top-0 lg:my-auto lg:h-[94%] lg:w-[55%] lg:max-w-[850px]"
         >
-          <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-primary/40 via-transparent to-secondary/30 blur-2xl" />
-          <div className="glass relative h-full overflow-hidden rounded-[2rem] bg-card-shine">
-            <Image
-              src="https://images.unsplash.com/photo-1499972777470-6a932ea55420?auto=format&fit=crop&w=1200&q=85"
-              alt="Black streetwear hoodie editorial photograph"
-              fill
-              priority
-              unoptimized
-              sizes="(max-width: 768px) 100vw, 448px"
-              className="object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-black/80" />
-            <div className="absolute inset-x-0 top-0 flex items-start justify-between p-6 sm:p-8">
-              <span className="rounded-full border border-white/25 bg-black/20 px-3 py-1 text-[10px] uppercase tracking-wider text-white backdrop-blur-sm">
-                SS26 Drop
-              </span>
-              <span className="bg-primary/80 px-2 py-1 text-xs font-medium tracking-wide text-white">
-                VYQOUR
-              </span>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <p className="text-xs font-medium uppercase tracking-[0.25em] text-white/75">
-                Wear Your Identity
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                Identity Heavy Hoodie
-              </h2>
-              <p className="mt-2 text-sm text-white/80">450 GSM · Built for your style</p>
-              <Link
-                href="/shop"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-white underline decoration-white/60 underline-offset-4 transition hover:decoration-white"
-              >
-                Explore the drop <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+          <div
+            className="hero-model-image absolute inset-0"
+            role="img"
+            aria-label="Editorial streetwear model wearing a contemporary outfit"
+          />
+          <div className="hero-model-word absolute bottom-5 right-0 hidden text-right text-[clamp(4rem,10vw,9rem)] font-black uppercase leading-none tracking-[-0.1em] text-white/15 lg:block">
+            VQ.
           </div>
         </motion.div>
       </div>
+      <div className="hero-bottom-line" aria-hidden="true" />
     </section>
   );
 }

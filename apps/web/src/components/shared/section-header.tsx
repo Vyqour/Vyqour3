@@ -7,7 +7,7 @@ export function SectionHeader({
   title,
   description,
   href,
-  actionLabel = 'View all',
+  actionLabel = 'Explore all',
   className,
 }: {
   eyebrow?: string;

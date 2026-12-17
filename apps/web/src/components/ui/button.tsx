@@ -8,10 +8,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-white hover:bg-primary-glow hover:shadow-glow',
-        secondary: 'border border-white/15 bg-white/5 text-white hover:bg-white/10 hover:border-white/30',
+        default: 'border border-white/20 bg-primary text-white shadow-[0_8px_20px_rgba(100,37,168,.38),inset_0_1px_0_rgba(255,255,255,.24)] hover:bg-[#7434B8] hover:shadow-[0_12px_28px_rgba(100,37,168,.48),0_0_22px_rgba(185,154,232,.22)] hover:-translate-y-0.5',
+        secondary: 'border border-white/20 bg-white/[0.07] text-white shadow-[0_8px_24px_rgba(4,1,10,.28),inset_0_1px_0_rgba(255,255,255,.16)] backdrop-blur-2xl hover:border-[#B99AE8]/50 hover:bg-primary/20 hover:shadow-[0_12px_30px_rgba(100,37,168,.24)] hover:-translate-y-0.5',
         ghost: 'text-muted-foreground hover:bg-white/5 hover:text-white',
-        outline: 'border border-primary/50 text-white hover:bg-primary/20',
+        outline: 'border border-[#B99AE8]/40 bg-white/[0.045] text-white shadow-[0_6px_18px_rgba(4,1,10,.22)] backdrop-blur-xl hover:border-[#B99AE8]/70 hover:bg-primary/20 hover:shadow-[0_10px_24px_rgba(100,37,168,.22)]',
         destructive: 'bg-destructive text-white hover:bg-red-600',
         link: 'text-primary-glow underline-offset-4 hover:underline rounded-none',
       },
