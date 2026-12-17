@@ -59,7 +59,7 @@ export default function ExperiencePage() {
       </section>
 
       <p className="mt-4 text-center text-xs text-white/40">
-        Drag to rotate · Scroll to zoom · Auto-rotation can be interrupted at any time
+        Drag to change the viewing angle · Auto-rotation can be interrupted at any time
       </p>
     </div>
   );
