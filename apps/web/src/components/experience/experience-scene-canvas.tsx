@@ -108,10 +108,10 @@ function Scene() {
 
 export default function ExperienceSceneCanvas() {
   return (
-    <div className="experience-canvas" aria-label="Interactive three-dimensional VYQOUR scene">
+    <div className="experience-canvas h-full w-full" aria-label="Interactive three-dimensional VYQOUR scene">
       <Canvas
         camera={{ position: [0, 0, 7.2], fov: 42 }}
-        dpr={[1, 1.5]}
+        dpr={[1, 1.35]}
         gl={{ antialias: true, alpha: false, powerPreference: "low-power" }}
         fallback={<div className="experience-canvas-fallback">3D preview is unavailable on this device.</div>}
       >
