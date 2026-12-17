@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
   Environment,
@@ -92,10 +92,15 @@ function ProductDisplay({ item, index, position }: {
 }
 
 function ShowroomScene({ items }: { items: ShowroomItem[] }) {
+  const { viewport, camera } = useThree();
+  const isNarrow = viewport.width < 7;
   const positions = useMemo(() => {
+    if (isNarrow) {
+      return items.map((_, index) => [index % 2 === 0 ? -1.08 : 1.08, index < 2 ? 1.52 : -1.52, 0] as [number, number, number]);
+    }
     const x = items.length === 1 ? [0] : items.map((_, index) => (index - (items.length - 1) / 2) * 2.35);
     return items.map((_, index) => [x[index], index % 2 === 0 ? 0.06 : -0.04, 0] as [number, number, number]);
-  }, [items]);
+  }, [items, isNarrow]);
 
   return (
     <>
@@ -110,18 +115,18 @@ function ShowroomScene({ items }: { items: ShowroomItem[] }) {
       <Environment preset="studio" environmentIntensity={0.48} />
       <Stars radius={55} depth={35} count={500} factor={2} saturation={0.3} fade speed={0.18} />
       <Sparkles count={38} scale={[11, 5, 5]} size={1.5} speed={0.18} color="#b99ae8" />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.62, 0]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, isNarrow ? -3.35 : -1.62, 0]} receiveShadow>
         <planeGeometry args={[30, 16]} />
         <meshStandardMaterial color="#160d20" metalness={0.42} roughness={0.36} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.605, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, isNarrow ? -3.33 : -1.605, 0]}>
         <ringGeometry args={[2.8, 7.8, 96]} />
         <meshBasicMaterial color="#6425a8" transparent opacity={0.17} />
       </mesh>
       {items.map((item, index) => (
         <ProductDisplay key={item.id} item={item} index={index} position={positions[index]} />
       ))}
-      <ContactShadows position={[0, -1.58, 0]} opacity={0.48} scale={16} blur={2.8} far={5} color="#08040d" />
+      <ContactShadows position={[0, isNarrow ? -3.3 : -1.58, 0]} opacity={0.48} scale={16} blur={2.8} far={5} color="#08040d" />
       <OrbitControls
         enablePan={false}
         enableZoom={false}
