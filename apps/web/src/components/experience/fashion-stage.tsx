@@ -43,13 +43,9 @@ function HoodieSilhouette() {
         <extrudeGeometry args={[body, { depth: 0.2, bevelEnabled: true, bevelSegments: 4, steps: 1, bevelSize: 0.055, bevelThickness: 0.055 }]} />
         <meshPhysicalMaterial color="#54218A" metalness={0.18} roughness={0.52} clearcoat={0.72} clearcoatRoughness={0.32} />
       </mesh>
-      <mesh position={[0, 0, -0.06]}>
+      <mesh position={[0, 0.78, -0.12]} scale={[0.72, 0.75, 0.35]}>
         <sphereGeometry args={[0.48, 32, 24]} />
-        <meshPhysicalMaterial color="#32104F" roughness={0.7} />
-        <mesh scale={[1, 0.82, 0.5]} position={[0, 0.78, 0.05]}>
-          <sphereGeometry args={[0.48, 32, 24]} />
-          <meshPhysicalMaterial color="#32104F" roughness={0.72} />
-        </mesh>
+        <meshPhysicalMaterial color="#32104F" roughness={0.72} />
       </mesh>
       <mesh position={[-0.88, 0.18, 0]} rotation={[0, 0, 0.12]}>
         <extrudeGeometry args={[sleeve, { depth: 0.18, bevelEnabled: true, bevelSegments: 3, bevelSize: 0.035, bevelThickness: 0.035 }]} />
