@@ -34,7 +34,7 @@ function ProductDisplay({ item, index, position }: {
   const group = useRef<Group>(null);
   const tilt = (index - 1.5) * -0.055;
 
-  useFrame((state, delta) => {
+  useFrame((state) => {
     if (!group.current) return;
     group.current.rotation.y = tilt + Math.sin(state.clock.elapsedTime * 0.32 + index) * 0.035;
     group.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 0.7 + index * 0.8) * 0.055;
