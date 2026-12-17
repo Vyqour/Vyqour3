@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
@@ -61,6 +61,7 @@ function ProductDisplay({ item, index, position }: {
           <meshBasicMaterial color="#382348" />
         </mesh>
         {item.image ? (
+          // eslint-disable-next-line jsx-a11y/alt-text
           <Image url={item.image} position={[0, 0.02, 0.096]} scale={[1.6, 2.16]} transparent />
         ) : (
           <mesh position={[0, 0.02, 0.1]}>
@@ -92,7 +93,7 @@ function ProductDisplay({ item, index, position }: {
 }
 
 function ShowroomScene({ items }: { items: ShowroomItem[] }) {
-  const { viewport, camera } = useThree();
+  const { viewport } = useThree();
   const isNarrow = viewport.width < 7;
   const positions = useMemo(() => {
     if (isNarrow) {
@@ -162,7 +163,9 @@ export default function ProductShowroomCanvas({ products }: { products: Product[
         gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
         fallback={<div className="experience-canvas-fallback">3D showroom unavailable on this device.</div>}
       >
-        <Suspense fallback={null}>\n          <ShowroomScene items={items} />\n        </Suspense>
+        <Suspense fallback={null}>
+          <ShowroomScene items={items} />
+        </Suspense>
       </Canvas>
       <p className="product-showroom-hint">Drag to look around · Select a display to view the product</p>
     </div>
