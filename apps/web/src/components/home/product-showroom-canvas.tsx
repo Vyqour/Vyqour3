@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   ContactShadows,
@@ -162,7 +162,7 @@ export default function ProductShowroomCanvas({ products }: { products: Product[
         gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
         fallback={<div className="experience-canvas-fallback">3D showroom unavailable on this device.</div>}
       >
-        <ShowroomScene items={items} />
+        <Suspense fallback={null}>\n          <ShowroomScene items={items} />\n        </Suspense>
       </Canvas>
       <p className="product-showroom-hint">Drag to look around · Select a display to view the product</p>
     </div>
