@@ -371,3 +371,74 @@ main [class*="card"]:hover {
   .vyqour-nav-link, .vyqour-icon-button { transition: none !important; }
   .vyqour-nav-link:hover, .vyqour-icon-button:hover { transform: none; }
 }
+
+
+/* VYQOUR site-wide solid signature gradient theme: no glassmorphism */
+body:not(:has(.admin-theme)) {
+  background-color: #6425A8 !important;
+  background-image: linear-gradient(135deg, #6425A8 0%, #8A3B78 35%, #D96B27 68%, #C62845 100%) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+}
+body:not(:has(.admin-theme)) .storefront-atmosphere {
+  display: none !important;
+}
+body:not(:has(.admin-theme)) main,
+body:not(:has(.admin-theme)) main > *,
+body:not(:has(.admin-theme)) footer {
+  background-color: transparent;
+  background-image: none;
+}
+body:not(:has(.admin-theme)) .vyqour-header {
+  background: linear-gradient(135deg, #6425A8 0%, #8A3B78 35%, #D96B27 68%, #C62845 100%) !important;
+  border-bottom: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 8px 28px rgba(36,16,47,.18);
+}
+
+/* Remove blur and translucent glass surfaces from all storefront elements. */
+body:not(:has(.admin-theme)) *,
+body:not(:has(.admin-theme)) *::before,
+body:not(:has(.admin-theme)) *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body:not(:has(.admin-theme)) .glass,
+body:not(:has(.admin-theme)) .glass-hover,
+body:not(:has(.admin-theme)) .hero-editorial-card,
+body:not(:has(.admin-theme)) .category-glass-card,
+body:not(:has(.admin-theme)) .feed-glass-card,
+body:not(:has(.admin-theme)) .product-card-surface,
+body:not(:has(.admin-theme)) main [data-slot="card"],
+body:not(:has(.admin-theme)) main [class*="card"] {
+  background: #32104F !important;
+  border: 1px solid rgba(247,242,238,.20) !important;
+  box-shadow: 0 14px 32px rgba(36,16,47,.20) !important;
+}
+body:not(:has(.admin-theme)) .glass-hover:hover,
+body:not(:has(.admin-theme)) .product-card-surface:hover,
+body:not(:has(.admin-theme)) main [class*="card"]:hover {
+  background: #3D185C !important;
+  border-color: rgba(247,242,238,.36) !important;
+  box-shadow: 0 18px 38px rgba(36,16,47,.28) !important;
+}
+body:not(:has(.admin-theme)) .input-field,
+body:not(:has(.admin-theme)) input,
+body:not(:has(.admin-theme)) select,
+body:not(:has(.admin-theme)) textarea,
+body:not(:has(.admin-theme)) .shop-sort-menu {
+  background-color: #32104F !important;
+  border-color: rgba(247,242,238,.24);
+}
+body:not(:has(.admin-theme)) .btn-secondary,
+body:not(:has(.admin-theme)) .rail-control {
+  background: #32104F !important;
+  border: 1px solid rgba(247,242,238,.28) !important;
+  box-shadow: 0 8px 20px rgba(36,16,47,.20) !important;
+}
+body:not(:has(.admin-theme)) .btn-secondary:hover,
+body:not(:has(.admin-theme)) .rail-control:hover {
+  background: #49216A !important;
+}
+body:not(:has(.admin-theme)) .skeleton {
+  background: rgba(50,16,79,.72) !important;
+}
