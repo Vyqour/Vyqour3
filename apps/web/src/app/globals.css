@@ -390,9 +390,10 @@ body:not(:has(.admin-theme)) footer {
   background-image: none;
 }
 body:not(:has(.admin-theme)) .vyqour-header {
-  background: linear-gradient(135deg, #6425A8 0%, #8A3B78 35%, #D96B27 68%, #C62845 100%) !important;
-  border-bottom: 1px solid rgba(255,255,255,.22);
-  box-shadow: 0 8px 28px rgba(36,16,47,.18);
+  background: #24102F !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(247,242,238,.14);
+  box-shadow: 0 8px 28px rgba(20,8,30,.32);
 }
 
 /* Remove blur and translucent glass surfaces from all storefront elements. */
@@ -410,14 +411,14 @@ body:not(:has(.admin-theme)) .feed-glass-card,
 body:not(:has(.admin-theme)) .product-card-surface,
 body:not(:has(.admin-theme)) main [data-slot="card"],
 body:not(:has(.admin-theme)) main [class*="card"] {
-  background: #32104F !important;
-  border: 1px solid rgba(247,242,238,.20) !important;
-  box-shadow: 0 14px 32px rgba(36,16,47,.20) !important;
+  background: #2B103F !important;
+  border: 1px solid rgba(247,242,238,.18) !important;
+  box-shadow: 0 14px 32px rgba(20,8,30,.28) !important;
 }
 body:not(:has(.admin-theme)) .glass-hover:hover,
 body:not(:has(.admin-theme)) .product-card-surface:hover,
 body:not(:has(.admin-theme)) main [class*="card"]:hover {
-  background: #3D185C !important;
+  background: #381650 !important;
   border-color: rgba(247,242,238,.36) !important;
   box-shadow: 0 18px 38px rgba(36,16,47,.28) !important;
 }
