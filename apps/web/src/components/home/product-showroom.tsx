@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import type { Product } from '@/types';
 
 function imageFor(product: Product) {
-  return product.images?.find((image) => image.isPrimary)?.url || product.images?.[0]?.url || '/images/product-placeholder.png';
+  return product.images?.find((image) => image.isPrimary)?.url || product.images?.[0]?.url || '';
 }
 
 export function ProductShowroom({ products }: { products: Product[] }) {
@@ -28,12 +29,12 @@ export function ProductShowroom({ products }: { products: Product[] }) {
           {products.slice(0, 4).map((product, index) => (
             <Link
               key={product.id}
-              href={`/products/${product.slug}`}
+              href={`/product/${product.slug}`}
               className="showroom-object group"
-              style={{ '--object-index': index } as React.CSSProperties}
+              style={{ '--object-index': index } as CSSProperties}
             >
               <div className="showroom-object__image">
-                <Image src={imageFor(product)} alt={product.name} fill sizes="(max-width: 768px) 76vw, 24vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                {imageFor(product) ? <Image src={imageFor(product)} alt={product.name} fill sizes="(max-width: 768px) 76vw, 24vw" className="object-cover transition duration-700 group-hover:scale-105" /> : <div className="h-full w-full bg-gradient-to-br from-[#6425A8] via-[#32104F] to-[#140A1F]" />}
                 <div className="showroom-object__shine" />
                 <span className="showroom-object__number">0{index + 1}</span>
               </div>
