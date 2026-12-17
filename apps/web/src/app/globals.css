@@ -242,3 +242,132 @@ main [class*="card"]:hover {
 @media (prefers-reduced-motion: reduce) {
   .hero-editorial *, .glass-hover, .product-card-surface { transition:none !important; animation:none !important; }
 }
+
+
+/* VYQOUR signature editorial homepage */
+.vyqour-header {
+  background: #140A1F;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+  box-shadow: 0 8px 28px rgba(10,3,16,.14);
+}
+.vyqour-nav-link {
+  text-shadow: 0 0 0 transparent;
+}
+.vyqour-nav-link:hover {
+  color: #fff;
+  text-shadow: 0 0 16px rgba(244,162,97,.58);
+  transform: scale(1.045);
+}
+.vyqour-icon-button {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: rgba(255,255,255,.86);
+  transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.vyqour-icon-button:hover {
+  color: #fff;
+  background: rgba(255,255,255,.09);
+  transform: scale(1.06);
+}
+.hero-editorial {
+  min-height: 650px;
+  background: linear-gradient(135deg, #6425A8 0%, #8A3B78 35%, #D96B27 68%, #C62845 100%);
+}
+.hero-editorial::before {
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(100,37,168,.08) 0%, rgba(20,10,31,.02) 48%, rgba(20,10,31,.14) 100%),
+    radial-gradient(ellipse at 75% 45%, rgba(255,255,255,.18), transparent 52%);
+}
+.hero-editorial-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 70% at 80% 50%, rgba(255,255,255,.13), transparent 70%),
+    linear-gradient(180deg, transparent 70%, rgba(20,10,31,.13));
+}
+.hero-identity {
+  color: transparent;
+  background: linear-gradient(100deg, #32104F 2%, #6B237F 38%, #D96B27 70%, #C62845 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 4px 1px rgba(255,255,255,.13));
+}
+.hero-model-wrap {
+  transform-origin: center;
+}
+.hero-model-image {
+  background-image:
+    linear-gradient(90deg, rgba(100,37,168,.38) 0%, rgba(100,37,168,.02) 35%, rgba(198,40,69,.06) 100%),
+    linear-gradient(0deg, rgba(20,10,31,.18), transparent 35%),
+    url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=88');
+  background-size: cover;
+  background-position: center 24%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 88%, transparent 100%), linear-gradient(0deg, transparent 0%, #000 10%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 88%, transparent 100%), linear-gradient(0deg, transparent 0%, #000 10%, #000 100%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+  filter: drop-shadow(0 24px 48px rgba(25,5,34,.25));
+}
+.hero-model-word {
+  text-shadow: 0 10px 35px rgba(20,10,31,.12);
+}
+.hero-cta {
+  border: 1px solid rgba(255,255,255,.45) !important;
+  background: #24102F !important;
+  color: #fff !important;
+  box-shadow: 0 10px 28px rgba(36,16,47,.24) !important;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.hero-cta:hover {
+  background: #32104F !important;
+  box-shadow: 0 14px 32px rgba(36,16,47,.34), 0 0 22px rgba(255,255,255,.2) !important;
+}
+.hero-cta-secondary {
+  border-color: rgba(255,255,255,.55) !important;
+  background: rgba(255,255,255,.12) !important;
+  color: #fff !important;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.hero-cta-secondary:hover {
+  background: rgba(255,255,255,.22) !important;
+}
+.hero-bottom-line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+}
+@media (min-width: 1024px) {
+  .hero-editorial { min-height: min(790px, calc(100svh - 76px)); }
+  .hero-model-image { background-position: center 18%; }
+}
+@media (max-width: 1023px) {
+  .hero-editorial { min-height: auto; }
+  .hero-model-wrap { margin-top: -1.25rem; }
+  .hero-model-image {
+    background-position: center 28%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+}
+@media (max-width: 639px) {
+  .hero-editorial .container-px { padding-top: 3.25rem; padding-bottom: 2.5rem; }
+  .hero-model-wrap { height: 340px; margin-top: -1rem; }
+  .hero-model-image { background-position: center 25%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vyqour-nav-link, .vyqour-icon-button { transition: none !important; }
+  .vyqour-nav-link:hover, .vyqour-icon-button:hover { transform: none; }
+}
