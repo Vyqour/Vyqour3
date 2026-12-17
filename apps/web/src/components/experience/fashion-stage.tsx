@@ -11,7 +11,7 @@ import {
   Stars,
 } from "@react-three/drei";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
-import { Shape, type Group, type Mesh } from "three";
+import { Shape, type Group } from "three";
 
 function makeHoodieBody() {
   const shape = new Shape();
