@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/providers';
-import { StorefrontAtmosphere } from '@/components/layout/storefront-atmosphere';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { absoluteUrl } from '@/lib/utils';
@@ -32,7 +31,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="dark">
       <body className={`${inter.variable} font-sans antialiased`}>
         <Providers>
-          <StorefrontAtmosphere />
           <div className="flex min-h-screen flex-col">
             <Header />
             <main className="flex-1">{children}</main>
