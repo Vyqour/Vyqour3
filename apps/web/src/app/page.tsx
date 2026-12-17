@@ -9,6 +9,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { resolveCategoryImage } from '@/lib/category-image';
 import { SectionHeader } from '@/components/shared/section-header';
+import { ProductShowroom } from '@/components/home/product-showroom';
 
 export default async function HomePage() {
   const [home, categories, featuredCollections] = await Promise.all([
@@ -28,6 +29,7 @@ export default async function HomePage() {
     <>
       <Hero />
       <CategoriesGrid categories={categories || []} />
+      <ProductShowroom products={home?.featured || home?.trending || []} />
       {collections.length > 0 && (
         <section className="container-px section-pad pt-0">
           <SectionHeader
