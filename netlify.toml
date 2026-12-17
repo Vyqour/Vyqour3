@@ -1,11 +1,11 @@
 # Netlify build configuration for the VYQOUR monorepo.
 # Keep the repository root as the base so npm workspaces resolve correctly.
 [build]
-  command = "npm run build:web"
+  command = "npm ci --include=dev && npm run build:web"
   publish = "apps/web/.next"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
 
 # Do not add a SPA catch-all redirect here. Next.js App Router requires

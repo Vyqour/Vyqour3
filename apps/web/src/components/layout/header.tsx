@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 const nav = [
   { href: '/shop', label: 'Shop' },
   { href: '/collections', label: 'Collections' },
+  { href: '/experience', label: '3D Experience' },
   { href: '/accessories', label: 'Accessories' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Journal' },

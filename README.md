@@ -181,3 +181,8 @@ The storefront is deployed on Netlify using the repository's `netlify.toml` conf
 ---
 
 Built for VYQOUR.
+
+
+## Immersive 3D experience
+
+The storefront includes a dedicated interactive 3D environment at `/experience`, built with Three.js, React Three Fiber, Drei and React Postprocessing. It is linked from the storefront navigation and remains separate from product, cart and checkout flows. The scene uses procedural geometry, VYQOUR's purple-orange palette, orbit controls, lighting and post-processing; it does not require an external 3D service.
