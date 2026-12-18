@@ -64,13 +64,10 @@ function HoodieModel() {
 
   return (
     <group ref={model}>
-      {/* Main garment shell */}
       <mesh position={[0, 0, 0.02]} castShadow receiveShadow>
         <extrudeGeometry args={[body, { depth: 0.34, bevelEnabled: true, bevelSegments: 5, steps: 1, bevelSize: 0.065, bevelThickness: 0.06 }]} />
         <meshPhysicalMaterial color="#54218A" metalness={0.035} roughness={0.76} clearcoat={0.16} clearcoatRoughness={0.7} sheen={0.55} sheenRoughness={0.82} />
       </mesh>
-
-      {/* Sleeves have volume and separate cuff details */}
       <mesh position={[-0.88, 0.18, -0.01]} rotation={[0, 0, 0.12]} castShadow receiveShadow>
         <extrudeGeometry args={[sleeve, { depth: 0.3, bevelEnabled: true, bevelSegments: 4, bevelSize: 0.045, bevelThickness: 0.04 }]} />
         <meshPhysicalMaterial color="#6425A8" roughness={0.74} sheen={0.5} />
@@ -79,8 +76,6 @@ function HoodieModel() {
         <extrudeGeometry args={[sleeve, { depth: 0.3, bevelEnabled: true, bevelSegments: 4, bevelSize: 0.045, bevelThickness: 0.04 }]} />
         <meshPhysicalMaterial color="#6425A8" roughness={0.74} sheen={0.5} />
       </mesh>
-
-      {/* Hood, opening and drawstrings */}
       <mesh position={[0, 0.83, -0.16]} scale={[0.76, 0.82, 0.5]} castShadow>
         <sphereGeometry args={[0.52, 40, 32]} />
         <meshPhysicalMaterial color="#32104F" roughness={0.82} side={2} />
@@ -105,8 +100,6 @@ function HoodieModel() {
         <sphereGeometry args={[0.035, 16, 12]} />
         <meshStandardMaterial color="#D96B27" metalness={0.45} roughness={0.35} />
       </mesh>
-
-      {/* Kangaroo pocket and garment trim */}
       <mesh position={[0, -0.38, 0.39]} castShadow>
         <extrudeGeometry args={[pocket, { depth: 0.035, bevelEnabled: true, bevelSegments: 3, bevelSize: 0.018, bevelThickness: 0.018 }]} />
         <meshPhysicalMaterial color="#482071" roughness={0.82} sheen={0.45} />
@@ -149,12 +142,10 @@ function FashionStageScene() {
       <pointLight position={[-4, 1.1, 1.5]} intensity={10} color="#6425A8" />
       <pointLight position={[4, 2.2, -2]} intensity={8} color="#D96B27" />
       <Environment preset="studio" environmentIntensity={0.42} />
-
       <Stars radius={60} depth={36} count={650} factor={2.2} saturation={0.28} fade speed={0.18} />
       <Float speed={0.85} rotationIntensity={0.045} floatIntensity={0.16}>
         <HoodieModel />
       </Float>
-
       <group ref={rings} position={[0, -0.12, -0.42]}>
         <mesh rotation={[Math.PI / 2.2, 0.2, 0]}>
           <torusGeometry args={[1.82, 0.014, 12, 180]} />
@@ -165,7 +156,6 @@ function FashionStageScene() {
           <meshBasicMaterial color="#B99AE8" transparent opacity={0.42} />
         </mesh>
       </group>
-
       <mesh position={[0, -1.72, 0]} receiveShadow>
         <cylinderGeometry args={[1.62, 1.86, 0.34, 96]} />
         <meshPhysicalMaterial color="#21132d" metalness={0.62} roughness={0.34} clearcoat={0.8} />
@@ -180,7 +170,6 @@ function FashionStageScene() {
       </mesh>
       <ContactShadows position={[0, -1.94, 0]} opacity={0.48} scale={7} blur={2.8} far={4} color="#160a22" />
       <Sparkles count={36} scale={[5, 4, 4]} size={1.7} speed={0.18} color="#B99AE8" />
-
       <OrbitControls
         enablePan={false}
         enableZoom={false}
@@ -197,15 +186,25 @@ function FashionStageScene() {
   );
 }
 
+function WebGLFallback() {
+  return (
+    <div className="experience-canvas-fallback" role="status">
+      <span className="experience-canvas-fallback__eyebrow">VYQOUR / 3D EXPERIENCE</span>
+      <strong>3D rendering is unavailable in this browser.</strong>
+      <span>Enable hardware acceleration or open this page in a browser with WebGL support.</span>
+    </div>
+  );
+}
+
 export default function FashionStage() {
   return (
-    <div className="fashion-stage h-full w-full" aria-label="Interactive three-dimensional VYQOUR fashion stage">
+    <div className="fashion-stage" aria-label="Interactive three-dimensional VYQOUR fashion stage">
       <Canvas
         camera={{ position: [0, 0.15, 6.6], fov: 39 }}
         dpr={[1, 1.45]}
         shadows
-        gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
-        fallback={<div className="experience-canvas-fallback">3D fashion stage unavailable on this device.</div>}
+        gl={{ antialias: true, alpha: false, powerPreference: "default" }}
+        fallback={<WebGLFallback />}
       >
         <Suspense fallback={null}>
           <FashionStageScene />
