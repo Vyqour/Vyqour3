@@ -160,8 +160,14 @@ export default function ProductShowroomCanvas({ products }: { products: Product[
         camera={{ position: [0, 0.25, 10.8], fov: 37 }}
         dpr={[1, 1.45]}
         shadows
-        gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
-        fallback={<div className="experience-canvas-fallback">3D showroom unavailable on this device.</div>}
+        gl={{ antialias: true, alpha: false, powerPreference: "default" }}
+        fallback={
+          <div className="experience-canvas-fallback" role="status">
+            <span className="experience-canvas-fallback__eyebrow">VYQOUR / PRODUCT SHOWROOM</span>
+            <strong>3D rendering is unavailable in this browser.</strong>
+            <span>Enable hardware acceleration or open this page in a browser with WebGL support.</span>
+          </div>
+        }
       >
         <Suspense fallback={null}>
           <ShowroomScene items={items} />
