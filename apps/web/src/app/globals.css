@@ -154,9 +154,15 @@ body:has(.admin-theme) .storefront-atmosphere { display: none; }
 }
 @media (hover: none), (pointer: coarse) {
   .storefront-atmosphere { background: radial-gradient(ellipse at 20% 10%, rgba(100,37,168,0.16), transparent 58%); }
+  .storefront-atmosphere::before, .storefront-atmosphere::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .storefront-atmosphere::before, .storefront-atmosphere::after { animation: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .animate-spin { animation-duration: 1.5s !important; animation-iteration-count: infinite !important; }
 }
