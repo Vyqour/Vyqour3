@@ -1,0 +1,3 @@
+GitHub MCP write-access test.
+This file was created to confirm the connection can create branches and commit files.
+Safe to delete together with the test branch.
