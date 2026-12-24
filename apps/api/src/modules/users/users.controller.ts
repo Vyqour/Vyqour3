@@ -43,6 +43,11 @@ export class UsersController {
     return this.users.updateProfile(user.id, dto);
   }
 
+  @Get('me/export')
+  exportMe(@CurrentUser() user: AuthUser) {
+    return this.users.exportMyData(user.id);
+  }
+
   @Delete('me')
   deleteMe(@CurrentUser() user: AuthUser) {
     return this.users.deleteAccount(user.id);
