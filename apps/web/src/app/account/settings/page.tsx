@@ -180,9 +180,10 @@ export default function SettingsPage() {
         <div className="glass rounded-2xl border border-red-500/20 p-6">
           <h2 className="font-medium text-red-400">Delete account</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            This permanently deletes your profile, saved addresses, wishlist, cart and
-            notifications, and signs you out everywhere. Past orders are kept in anonymised form
-            only for as long as tax and accounting law requires.
+            This permanently deletes your profile, phone number, wishlist, cart and notifications,
+            and signs you out everywhere. Records of past orders, including the delivery address
+            used, are kept only for as long as tax and accounting law requires, and are not used
+            for anything else.
           </p>
           <Button variant="destructive" className="mt-4" onClick={deleteAccount}>
             Delete account
