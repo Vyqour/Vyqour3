@@ -15,6 +15,7 @@ export default function SettingsPage() {
   const { user, hydrated, setUser, logout, fetchMe } = useAuthStore();
   const [profile, setProfile] = useState({ firstName: '', lastName: '', phone: '' });
   const [pw, setPw] = useState({ currentPassword: '', newPassword: '' });
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     if (hydrated && !user) router.push('/login');
@@ -34,6 +35,42 @@ export default function SettingsPage() {
       </div>
     );
   }
+
+  const downloadMyData = async () => {
+    setExporting(true);
+    try {
+      const data = await apiClient.get<unknown>('/users/me/export', { auth: true });
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vyqour-my-data.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast.success('Your data has been downloaded');
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Could not download your data');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const deleteAccount = async () => {
+    const typed = window.prompt(
+      'This cannot be undone. Type DELETE to permanently delete your account.',
+    );
+    if (typed?.trim() !== 'DELETE') return;
+    try {
+      await apiClient.delete('/users/me', { auth: true });
+      await logout();
+      toast.success('Your account has been deleted');
+      router.push('/');
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Could not delete your account');
+    }
+  };
 
   return (
     <div className="container-px py-10 md:py-14">
@@ -121,19 +158,34 @@ export default function SettingsPage() {
           </div>
         </div>
 
+        <div className="glass rounded-2xl p-6">
+          <h2 className="font-medium">Your data</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Download a copy of the personal data we hold about you: your profile, addresses,
+            orders, wishlist, reviews and support messages. Questions about your data? See our{' '}
+            <Link href="/privacy" className="text-primary-glow underline underline-offset-4">
+              Privacy Policy
+            </Link>{' '}
+            or the{' '}
+            <Link href="/grievance-redressal" className="text-primary-glow underline underline-offset-4">
+              Grievance Redressal
+            </Link>{' '}
+            page.
+          </p>
+          <Button variant="secondary" className="mt-4" onClick={downloadMyData} disabled={exporting}>
+            {exporting ? 'Preparing...' : 'Download my data'}
+          </Button>
+        </div>
+
         <div className="glass rounded-2xl border border-red-500/20 p-6">
           <h2 className="font-medium text-red-400">Delete account</h2>
-          <p className="mt-2 text-sm text-muted-foreground">This permanently deactivates your account.</p>
-          <Button
-            variant="destructive"
-            className="mt-4"
-            onClick={async () => {
-              if (!confirm('Delete your account?')) return;
-              await apiClient.delete('/users/me', { auth: true });
-              await logout();
-              router.push('/');
-            }}
-          >
+          <p className="mt-2 text-sm text-muted-foreground">
+            This permanently deletes your profile, phone number, wishlist, cart and notifications,
+            and signs you out everywhere. Records of past orders, including the delivery address
+            used, are kept only for as long as tax and accounting law requires, and are not used
+            for anything else.
+          </p>
+          <Button variant="destructive" className="mt-4" onClick={deleteAccount}>
             Delete account
           </Button>
         </div>
