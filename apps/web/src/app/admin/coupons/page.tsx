@@ -282,7 +282,7 @@ export default function AdminCouponsPage() {
                     {!d.isNew && statusBadge(d.isActive)}
                   </div>
                   <p className="mt-0.5 truncate text-xs text-white/45">
-                    {d.type} · {d.type === 'PERCENTAGE' ? `${d.value}%` : d.type === 'FIXED' ? `₹${d.value}` : 'Free shipping'}
+                    {d.type} · {d.type === 'PERCENTAGE' ? `${d.value}%` : d.type === 'FIXED' ? `${d.value} off` : 'Free shipping'}
                     {!d.isNew && d.usageLimit && ` · used ${d.usageCount}/${d.usageLimit}`}
                   </p>
                 </div>
@@ -363,7 +363,7 @@ export default function AdminCouponsPage() {
                       d.type === 'PERCENTAGE'
                         ? 'Value (%) *'
                         : d.type === 'FIXED'
-                          ? 'Value (₹) *'
+                          ? 'Value (INR) *'
                           : 'Value (unused)'
                     }
                   >
@@ -374,7 +374,7 @@ export default function AdminCouponsPage() {
                       disabled={d.type === 'FREE_SHIPPING'}
                     />
                   </Field>
-                  <Field label="Min order amount (₹)">
+                  <Field label="Min order amount (INR)">
                     <Input
                       type="number"
                       value={d.minOrderAmount}
@@ -382,7 +382,7 @@ export default function AdminCouponsPage() {
                       placeholder="Optional"
                     />
                   </Field>
-                  <Field label="Max discount (₹)">
+                  <Field label="Max discount (INR)">
                     <Input
                       type="number"
                       value={d.maxDiscount}
@@ -453,4 +453,4 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
       {children}
     </label>
   );
-  }
+}
