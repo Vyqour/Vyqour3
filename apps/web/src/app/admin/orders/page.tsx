@@ -140,7 +140,7 @@ export default function AdminOrdersPage() {
       `Items:`,
       itemsText || '  (none)',
       ``,
-      `Total: ₹${o.total}`,
+      `Total: ${o.total}`,
     ].join('\n');
   };
 
@@ -155,6 +155,8 @@ export default function AdminOrdersPage() {
             addr?.fullName ||
             [o.user?.firstName, o.user?.lastName].filter(Boolean).join(' ') ||
             '—';
+          const trackingLink = liveStatusMap[o.id]?.data?.trackingLink || '';
+          const safeTrackingLink = /^https?:\/\//i.test(trackingLink) ? trackingLink : '';
 
           return (
             <div key={o.id} className="rounded-xl border border-white/10">
@@ -176,7 +178,7 @@ export default function AdminOrdersPage() {
                 </div>
                 <div className="flex items-center gap-3 text-sm text-muted-foreground">
                   <span>{customerName}</span>
-                  <span>₹{o.total}</span>
+                  <span>{o.total}</span>
                   <span>{isOpen ? '▲' : '▼'}</span>
                 </div>
               </button>
@@ -223,7 +225,7 @@ export default function AdminOrdersPage() {
                           {i.productName}
                           {i.variantLabel ? ` (${i.variantLabel})` : ''} × {i.quantity}
                         </span>
-                        <span>₹{i.totalPrice}</span>
+                        <span>{i.totalPrice}</span>
                       </div>
                     ))}
                   </div>
@@ -268,9 +270,9 @@ export default function AdminOrdersPage() {
                           {liveStatusMap[o.id]?.data?.courier ? ` (${liveStatusMap[o.id]?.data?.courier})` : ''}
                         </p>
                       )}
-                      {liveStatusMap[o.id]?.data?.trackingLink && (
+                      {safeTrackingLink && (
                         <a
-                          href={liveStatusMap[o.id]?.data?.trackingLink || '#'}
+                          href={safeTrackingLink}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="mt-1 inline-block text-primary-glow underline"
@@ -285,8 +287,6 @@ export default function AdminOrdersPage() {
                       Error: {liveStatusMap[o.id]?.error}
                     </p>
                   )}
-
-                  
                 </div>
               )}
             </div>
@@ -298,4 +298,4 @@ export default function AdminOrdersPage() {
       )}
     </div>
   );
-          }
+}
