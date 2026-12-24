@@ -13,6 +13,7 @@ export default function RegisterPage() {
   const register = useAuthStore((s) => s.register);
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', password: '', phone: '' });
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const set = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -24,13 +25,17 @@ export default function RegisterPage() {
     }
     setLoading(true);
     try {
-      await register({
+      // Built as a variable so the consent fields travel to the API with the form.
+      const payload = {
         ...form,
         email: form.email.trim().toLowerCase(),
         firstName: form.firstName.trim(),
         lastName: form.lastName.trim() || undefined,
         phone: form.phone.trim() || undefined,
-      });
+        acceptedPolicies: true,
+        marketingConsent,
+      };
+      await register(payload);
       toast.success('Welcome to VYQOUR');
       router.push('/account');
     } catch (err) {
@@ -95,6 +100,19 @@ export default function RegisterPage() {
               <Link href="/privacy" className="text-white underline hover:text-primary-glow">
                 Privacy Policy
               </Link>
+              , and I allow VYQOUR to use my details to run my account and deliver my orders.
+            </span>
+          </label>
+          <label className="flex items-start gap-2.5 text-sm text-muted-foreground">
+            <input
+              type="checkbox"
+              checked={marketingConsent}
+              onChange={(e) => setMarketingConsent(e.target.checked)}
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-white/5 accent-primary"
+            />
+            <span>
+              (Optional) Email me about new drops and offers. I can opt out at any time, and my
+              account works the same either way.
             </span>
           </label>
           <Button type="submit" className="w-full" loading={loading} disabled={!agreedToTerms}>

@@ -1,5 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  Equals,
+  IsBoolean,
+  IsDefined,
   IsEmail,
   IsNotEmpty,
   IsOptional,
@@ -39,6 +42,28 @@ export class RegisterDto {
   @IsOptional()
   @IsString()
   phone?: string;
+
+  @ApiProperty({
+    example: true,
+    description:
+      'Must be true: the customer accepted the Terms of Service and Privacy Policy',
+  })
+  @IsDefined({
+    message: 'You must accept the Terms of Service and Privacy Policy',
+  })
+  @IsBoolean()
+  @Equals(true, {
+    message: 'You must accept the Terms of Service and Privacy Policy',
+  })
+  acceptedPolicies?: boolean;
+
+  @ApiPropertyOptional({
+    example: false,
+    description: 'Optional: customer agrees to receive promotional emails',
+  })
+  @IsOptional()
+  @IsBoolean()
+  marketingConsent?: boolean;
 }
 
 export class LoginDto {
