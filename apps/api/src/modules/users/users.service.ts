@@ -266,6 +266,8 @@ export class UsersService {
       throw new BadRequestException('Cannot assign SUPER_ADMIN');
     const user = await this.prisma.user.findUnique({ where: { id } });
     if (!user) throw new NotFoundException('User not found');
+    if (user.role === Role.SUPER_ADMIN)
+      throw new BadRequestException('The owner role cannot be changed');
     return this.prisma.user.update({
       where: { id },
       data: { role },
@@ -276,6 +278,8 @@ export class UsersService {
   async adminUpdateStatus(id: string, status: UserStatus) {
     const user = await this.prisma.user.findUnique({ where: { id } });
     if (!user) throw new NotFoundException('User not found');
+    if (user.role === Role.SUPER_ADMIN)
+      throw new BadRequestException('The owner account status cannot be changed');
     return this.prisma.user.update({
       where: { id },
       data: { status },

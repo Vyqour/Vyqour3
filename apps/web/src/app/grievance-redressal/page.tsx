@@ -5,7 +5,30 @@ export const metadata: Metadata = {
   description: 'How to raise a grievance with VYQOUR.',
 };
 
+// Details are read from environment variables so they can be set on the hosting
+// dashboard without a code change. A line is shown only when its value is set,
+// so the page never shows placeholder text to customers.
+const officerName = process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER_NAME;
+const legalName = process.env.NEXT_PUBLIC_BUSINESS_LEGAL_NAME;
+const address = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS;
+const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE;
+const officerPhone = process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER_PHONE;
+const grievanceEmail =
+  process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL || 'vyqourofficial@gmail.com';
+
 export default function GrievanceRedressalPage() {
+  const rows: Array<[string, string | undefined]> = [
+    ['Name', officerName],
+    ['Designation', 'Grievance Officer'],
+    ['Business', 'VYQOUR'],
+    ['Legal business name', legalName],
+    ['Business address', address],
+    ['Grievance email', grievanceEmail],
+    ['Grievance Officer phone', officerPhone],
+    ['Customer care email', 'vyqourofficial@gmail.com'],
+    ['Customer care phone', supportPhone],
+  ];
+
   return (
     <div className="container-px py-10 md:py-14">
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary-glow">
@@ -14,39 +37,31 @@ export default function GrievanceRedressalPage() {
       <h1 className="mt-2 text-3xl font-medium md:text-4xl">Grievance Redressal</h1>
 
       <div className="prose-invert-custom mt-8 max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
-        <p>Last updated: November 2026</p>
+        <p>Last updated: December 2026</p>
         <p>
           VYQOUR is committed to addressing customer concerns fairly and promptly. If you are not
           satisfied with the response from our regular customer support team, you may raise a
-          grievance with the Grievance Officer using the contact details below.
+          grievance with the Grievance Officer using the contact details below. This includes
+          concerns about how your personal data is handled.
         </p>
 
         <h2 className="text-white text-lg font-medium">Grievance Officer details</h2>
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-          <p><strong className="text-white">Name:</strong> [PLACEHOLDER: Grievance Officer full name]</p>
-          <p><strong className="text-white">Designation:</strong> Grievance Officer</p>
-          <p><strong className="text-white">Business:</strong> VYQOUR</p>
-          <p><strong className="text-white">Legal business name:</strong> [PLACEHOLDER: Legal name of the business operator]</p>
-          <p><strong className="text-white">Principal business address:</strong> [PLACEHOLDER: Full business address]</p>
-          <p><strong className="text-white">Customer care email:</strong> vyqourofficial@gmail.com</p>
-          <p><strong className="text-white">Customer care phone:</strong> [PLACEHOLDER: Customer care phone number]</p>
-          <p><strong className="text-white">Grievance email:</strong> [PLACEHOLDER: Grievance email address]</p>
-          <p><strong className="text-white">Grievance Officer phone:</strong> [PLACEHOLDER: Grievance Officer phone number]</p>
-          <p><strong className="text-white">Postal address:</strong> [PLACEHOLDER: Official business address]</p>
+          {rows
+            .filter(([, value]) => Boolean(value))
+            .map(([label, value]) => (
+              <p key={label}>
+                <strong className="text-white">{label}:</strong> {value}
+              </p>
+            ))}
         </div>
-
-        <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-amber-200">
-          Internal setup reminder: Replace every placeholder above with verified business details
-          before making this page publicly available. Do not publish this page with placeholder
-          contact information.
-        </p>
 
         <h2 className="text-white text-lg font-medium">How to submit a grievance</h2>
         <p>
-          Send an email to the Grievance Officer using the email address listed above. Include your
-          name, contact details, order number (if applicable), a clear description of the issue, and
-          any relevant supporting information such as photographs or payment references. Please do
-          not send full card numbers, passwords, or other sensitive authentication details.
+          Send an email to the grievance email address listed above. Include your name, contact
+          details, order number (if applicable), a clear description of the issue, and any relevant
+          supporting information such as photographs or payment references. Please do not send full
+          card numbers, passwords, or other sensitive authentication details.
         </p>
 
         <h2 className="text-white text-lg font-medium">Acknowledgement and resolution</h2>
@@ -55,6 +70,15 @@ export default function GrievanceRedressalPage() {
           of the complaint as recorded by the Grievance Officer, and redress the complaint within
           one month from the date of receipt, in accordance with applicable consumer protection
           requirements.
+        </p>
+
+        <h2 className="text-white text-lg font-medium">Privacy and data requests</h2>
+        <p>
+          You can download or delete your personal data yourself in Account → Settings. For any other
+          request about your personal data, or if you are not satisfied with our response, write to
+          the grievance email above. If your complaint about personal data is still unresolved, you
+          may approach the Data Protection Board of India as provided under the Digital Personal
+          Data Protection Act, 2023.
         </p>
 
         <h2 className="text-white text-lg font-medium">Other support</h2>

@@ -11,20 +11,22 @@ export default function Page() {
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary-glow">Legal</p>
       <h1 className="mt-2 text-3xl font-medium md:text-4xl">Privacy Policy</h1>
       <div className="prose-invert-custom mt-8 max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
-        <p>Last updated: November 2026</p>
+        <p>Last updated: December 2026</p>
         <p>
           This Privacy Policy explains how VYQOUR (&quot;VYQOUR&quot;, &quot;we&quot;, &quot;us&quot; or &quot;our&quot;) collects, uses,
           shares and protects personal information when you visit our website, create an account,
           contact us or place an order in India. We handle personal information for specific
-          business purposes and in accordance with applicable law.
+          business purposes and in accordance with applicable law, including the Digital Personal
+          Data Protection Act, 2023.
         </p>
 
         <h2 className="text-white text-lg font-medium">1. Information we collect</h2>
         <ul className="list-disc space-y-2 pl-5">
-          <li><strong className="text-white">Account details:</strong> name, email address, phone number and account credentials.</li>
+          <li><strong className="text-white">Account details:</strong> name, email address, phone number and account credentials (passwords are stored only in encrypted form). If you sign in with Google, we receive your name, email address and profile picture from Google.</li>
           <li><strong className="text-white">Order details:</strong> products and variants ordered, order history, delivery address, billing details where applicable, and order value.</li>
           <li><strong className="text-white">Payment details:</strong> payment status, transaction reference and related payment information. Card, UPI and banking credentials are handled by the payment service provider; VYQOUR does not ask you to send these credentials to us.</li>
           <li><strong className="text-white">Support communications:</strong> information and attachments you provide when contacting customer support or raising a grievance.</li>
+          <li><strong className="text-white">Consent records:</strong> what you agreed to (for example our Terms and this Policy, or marketing emails), which version, and when.</li>
           <li><strong className="text-white">Technical and usage information:</strong> information such as IP address, browser/device details, security logs and website interactions where collected by our website or service providers.</li>
         </ul>
 
@@ -35,15 +37,16 @@ export default function Page() {
           <li>Process payments, refunds, cancellations and payment-related enquiries through our payment service provider.</li>
           <li>Send order confirmations, delivery updates, service messages and responses to support requests.</li>
           <li>Protect the website, prevent fraud, investigate misuse and maintain business, tax and accounting records.</li>
-          <li>Improve our products and services. We send promotional communications only where permitted and provide a way to opt out.</li>
+          <li>Improve our products and services.</li>
+          <li>Send promotional emails about new drops and offers, <strong className="text-white">only if you chose to receive them</strong> (the optional box at signup or the newsletter form). You can opt out at any time.</li>
         </ul>
 
         <h2 className="text-white text-lg font-medium">3. When we share information</h2>
         <p>We share only the information reasonably needed for the relevant purpose, including with:</p>
         <ul className="list-disc space-y-2 pl-5">
           <li><strong className="text-white">Payment providers, including Razorpay:</strong> to process payments and eligible refunds.</li>
-          <li><strong className="text-white">Fulfilment and delivery partners, including Qikink and its courier partners where applicable:</strong> to prepare, dispatch and deliver orders and provide tracking.</li>
-          <li><strong className="text-white">Website hosting, database, email and security providers:</strong> to operate, maintain and protect the website and communicate with you.</li>
+          <li><strong className="text-white">Fulfilment and delivery partners, including Qikink and its courier partners where applicable:</strong> to prepare, dispatch and deliver orders and provide tracking. They receive your name, delivery address, phone number and the items ordered.</li>
+          <li><strong className="text-white">Technology providers that operate our website:</strong> website hosting (Netlify, Render), database (Neon), image storage (Cloudinary), email delivery (Resend) and Google when you choose to sign in with Google. They process data on our behalf to run the service.</li>
           <li><strong className="text-white">Authorities and professional advisers:</strong> where disclosure is required by law or reasonably necessary to establish, exercise or defend legal claims.</li>
         </ul>
         <p>We do not sell your personal information to third parties for their independent marketing.</p>
@@ -70,28 +73,30 @@ export default function Page() {
           We use reasonable technical and organisational safeguards intended to protect personal
           information against unauthorised access, loss, misuse or alteration. No internet
           transmission or storage system can be guaranteed to be completely secure. If a personal
-          data breach occurs, we will take appropriate steps and provide notices as required by
-          applicable law.
+          data breach occurs, we will take appropriate steps and inform affected customers and the
+          Data Protection Board of India as required by applicable law.
         </p>
 
         <h2 className="text-white text-lg font-medium">7. How long we keep information</h2>
         <p>
-          We retain information for as long as reasonably necessary for the purposes described in
-          this policy, including account operation, order fulfilment, customer support, legal,
-          tax and accounting requirements, fraud prevention and dispute resolution. When information
-          is no longer required, we will take appropriate steps to delete or de-identify it, subject
-          to applicable legal requirements.
+          We keep your account details while your account is active. If you delete your account, we
+          remove your profile, phone number, wishlist, cart, notifications and saved addresses that
+          are not tied to an order. We keep records of past orders, including the delivery address
+          used, only for as long as tax, accounting and consumer-protection law requires, or to
+          resolve disputes, and we do not use them for anything else. When information is no longer
+          required, we delete or de-identify it.
         </p>
 
-        <h2 className="text-white text-lg font-medium">8. Your privacy requests</h2>
-        <p>
-          Subject to applicable law and verification of your identity, you may contact us to request
-          information about personal data associated with you, correction or updating of inaccurate
-          information, or deletion where deletion is permitted. You may also withdraw consent where
-          processing is based on consent. Withdrawal does not affect processing already carried out
-          lawfully, and some information may need to be retained to meet legal obligations or resolve
-          claims.
-        </p>
+        <h2 className="text-white text-lg font-medium">8. Your rights and how to use them</h2>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong className="text-white">Access:</strong> download a copy of your data in Account → Settings → &quot;Download my data&quot;.</li>
+          <li><strong className="text-white">Correction:</strong> update your name, phone number and saved addresses in your account at any time, or write to us.</li>
+          <li><strong className="text-white">Erasure:</strong> delete your account in Account → Settings. Records we must keep by law are described in section 7.</li>
+          <li><strong className="text-white">Withdraw consent:</strong> you can withdraw consent as easily as you gave it. To stop promotional emails, write to us at the address below. Withdrawal does not affect processing already carried out lawfully.</li>
+          <li><strong className="text-white">Nominate someone:</strong> you may nominate another person to exercise these rights for you if you die or become unable to do so.</li>
+          <li><strong className="text-white">Grievance:</strong> raise a complaint with our Grievance Officer using the{' '}
+            <a href="/grievance-redressal" className="text-primary-glow underline">Grievance Redressal</a> page. If it is not resolved, you may approach the Data Protection Board of India as provided by law.</li>
+        </ul>
         <p>
           Send privacy requests to{' '}
           <a href="mailto:vyqourofficial@gmail.com" className="text-primary-glow underline">
@@ -105,8 +110,10 @@ export default function Page() {
         <p>
           Our website is not intended for independent use by children under 18. A person under 18
           should use the website and place orders only with the involvement and permission of a
-          parent or lawful guardian. We do not knowingly seek to collect children&apos;s personal data
-          without the consent required by applicable law.
+          parent or lawful guardian. We do not knowingly collect children&apos;s personal data without
+          the verifiable parental consent required by applicable law, and we do not track or send
+          targeted advertising to children. If you believe a child has given us their data, write to
+          us and we will delete it.
         </p>
 
         <h2 className="text-white text-lg font-medium">10. Third-party websites</h2>
@@ -119,7 +126,8 @@ export default function Page() {
         <h2 className="text-white text-lg font-medium">11. Changes to this policy</h2>
         <p>
           We may update this policy when our practices or applicable law change. The revised policy
-          will be published on this page with an updated date.
+          will be published on this page with an updated date, and we will ask for your consent
+          again where the law requires it.
         </p>
 
         <h2 className="text-white text-lg font-medium">12. Contact</h2>
