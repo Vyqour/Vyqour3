@@ -1,6 +1,16 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
+// Escapes text that comes from customers before it is placed inside HTML emails.
+function escapeHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 @Injectable()
 export class MailService {
   private readonly logger = new Logger(MailService.name);
@@ -108,9 +118,9 @@ export class MailService {
       `Order confirmed · ${orderNumber}`,
       `<div style="font-family:Inter,Arial,sans-serif;background:#0B0B0B;color:#fff;padding:32px">
         <h1 style="color:#a78bfa">VYQOUR</h1>
-        <p>Thanks for your order <strong>${orderNumber}</strong>.</p>
-        <p>Total: <strong>₹${total}</strong></p>
-        <a href="${webUrl}/track-order?order=${orderNumber}" style="display:inline-block;margin-top:16px;background:#5B21B6;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none">Track Order</a>
+        <p>Thanks for your order <strong>${escapeHtml(orderNumber)}</strong>.</p>
+        <p>Total: <strong>${escapeHtml(total)}</strong></p>
+        <a href="${webUrl}/track-order?order=${encodeURIComponent(orderNumber)}" style="display:inline-block;margin-top:16px;background:#5B21B6;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none">Track Order</a>
       </div>`,
     );
   }
@@ -123,16 +133,16 @@ export class MailService {
   ) {
     const webUrl = this.config.get<string>('webUrl');
     const track = trackingNumber
-      ? `<p>Tracking: <strong>${trackingNumber}</strong>${carrier ? ` · ${carrier}` : ''}</p>`
+      ? `<p>Tracking: <strong>${escapeHtml(trackingNumber)}</strong>${carrier ? ` · ${escapeHtml(carrier)}` : ''}</p>`
       : '';
     await this.send(
       email,
       `Your VYQOUR order shipped · ${orderNumber}`,
       `<div style="font-family:Inter,Arial,sans-serif;background:#0B0B0B;color:#fff;padding:32px">
         <h1 style="color:#a78bfa">VYQOUR</h1>
-        <p>Good news — order <strong>${orderNumber}</strong> is on the way.</p>
+        <p>Good news — order <strong>${escapeHtml(orderNumber)}</strong> is on the way.</p>
         ${track}
-        <a href="${webUrl}/track-order?order=${orderNumber}" style="display:inline-block;margin-top:16px;background:#5B21B6;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none">Track shipment</a>
+        <a href="${webUrl}/track-order?order=${encodeURIComponent(orderNumber)}" style="display:inline-block;margin-top:16px;background:#5B21B6;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none">Track shipment</a>
       </div>`,
     );
   }
@@ -146,12 +156,12 @@ export class MailService {
       `[Contact] ${data.subject}`,
       `<div style="font-family:Inter,Arial,sans-serif;background:#0B0B0B;color:#fff;padding:32px">
         <h1 style="color:#a78bfa">New contact message</h1>
-        <p><strong>From:</strong> ${data.name} (${data.email})</p>
-        <p><strong>Subject:</strong> ${data.subject}</p>
+        <p><strong>From:</strong> ${escapeHtml(data.name)} (${escapeHtml(data.email)})</p>
+        <p><strong>Subject:</strong> ${escapeHtml(data.subject)}</p>
         <div style="margin-top:16px;padding:16px;background:#1a1a1a;border-radius:8px">
-          ${data.message}
+          ${escapeHtml(data.message).replace(/\r?\n/g, '<br>')}
         </div>
-        <p style="margin-top:24px;color:#888;font-size:12px">Reply directly to this email to respond to ${data.email}.</p>
+        <p style="margin-top:24px;color:#888;font-size:12px">Reply directly to this email to respond to ${escapeHtml(data.email)}.</p>
       </div>`,
       data.email,
     );

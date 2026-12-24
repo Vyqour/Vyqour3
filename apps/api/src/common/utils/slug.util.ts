@@ -1,3 +1,15 @@
+import { randomInt } from 'crypto';
+
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function randomCode(length: number): string {
+  let out = '';
+  for (let i = 0; i < length; i++) {
+    out += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)];
+  }
+  return out;
+}
+
 export function slugify(text: string): string {
   return text
     .toString()
@@ -15,20 +27,16 @@ export function generateOrderNumber(): string {
   const y = now.getFullYear().toString().slice(-2);
   const m = String(now.getMonth() + 1).padStart(2, '0');
   const d = String(now.getDate()).padStart(2, '0');
-  const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
-  return `VYQ${y}${m}${d}${rand}`;
+  return `VYQ${y}${m}${d}${randomCode(6)}`;
 }
 
 export function generateTicketNumber(): string {
-  const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
-  return `TKT-${rand}`;
+  return `TKT-${randomCode(6)}`;
 }
 
 export function formatInr(amount: number | string): string {
   const n = typeof amount === 'string' ? parseFloat(amount) : amount;
   return new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
     maximumFractionDigits: 0,
   }).format(n);
 }

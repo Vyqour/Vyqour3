@@ -97,7 +97,7 @@ describe('CartService stock and coupon safeguards', () => {
 
     const result = await service.getCart('user_1');
 
-    expect(result.summary.shippingAmount).toBe(99);
+    expect(result.summary.shippingAmount).toBe(70);
     expect(result.summary.couponCode).toBeNull();
   });
 

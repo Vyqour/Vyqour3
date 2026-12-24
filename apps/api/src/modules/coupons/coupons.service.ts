@@ -68,7 +68,9 @@ export class CouponsService {
       throw new NotFoundException('Coupon exhausted');
     }
     if (coupon.minOrderAmount && subtotal < Number(coupon.minOrderAmount)) {
-      throw new NotFoundException(`Minimum order ₹${coupon.minOrderAmount}`);
+      throw new NotFoundException(
+        `Minimum order value is ${coupon.minOrderAmount}`,
+      );
     }
     let discount = 0;
     if (coupon.type === 'PERCENTAGE') {

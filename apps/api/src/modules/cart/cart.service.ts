@@ -20,6 +20,18 @@ const cartInclude = {
   },
 };
 
+// Shipping is based on Qikink's per-order shipping cost (about 64 for the first
+// 500 g by air, including GST). Both values can be changed with environment
+// variables on the API without a code change.
+function envNumber(value: string | undefined, fallback: number): number {
+  if (value === undefined || value.trim() === '') return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? n : fallback;
+}
+const FLAT_SHIPPING = envNumber(process.env.SHIPPING_FLAT, 70);
+// 0 means no order-value based free shipping. Free shipping coupons still work.
+const FREE_SHIPPING_MIN = envNumber(process.env.FREE_SHIPPING_MIN, 0);
+
 @Injectable()
 export class CartService {
   constructor(private readonly prisma: PrismaService) {}
@@ -188,7 +200,7 @@ export class CartService {
       current.summary.subtotal < Number(coupon.minOrderAmount)
     ) {
       throw new BadRequestException(
-        `This coupon requires a minimum order of ₹${Number(coupon.minOrderAmount).toFixed(0)}`,
+        `This coupon requires a minimum order value of ${Number(coupon.minOrderAmount).toFixed(0)}`,
       );
     }
     await this.prisma.cart.update({
@@ -315,10 +327,12 @@ export class CartService {
       }
     }
 
+    const payable = subtotal - discountAmount;
     const shippingAmount =
-      subtotal - discountAmount >= 1999 || coupon?.type === 'FREE_SHIPPING'
+      coupon?.type === 'FREE_SHIPPING' ||
+      (FREE_SHIPPING_MIN > 0 && payable >= FREE_SHIPPING_MIN)
         ? 0
-        : 99;
+        : FLAT_SHIPPING;
     const taxAmount =
       Math.round((subtotal - discountAmount) * 0.05 * 100) / 100; // 5% GST simplified
     const total = Math.max(
