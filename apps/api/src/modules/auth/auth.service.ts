@@ -2,6 +2,7 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  Logger,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -20,9 +21,14 @@ import {
 import { Role } from '@prisma/client';
 
 const BCRYPT_ROUNDS = 12;
+// Version of the Terms and Privacy Policy that customers accept. Change this
+// date whenever either document changes in a way that needs fresh consent.
+const POLICY_VERSION = '2026-12-24';
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
@@ -89,6 +95,53 @@ export class AuthService {
     };
   }
 
+  /**
+   * DPDP: keep a record of what the customer agreed to and when. The Terms and
+   * Privacy consent is required at signup; marketing consent is optional and
+   * only given when the customer ticks the separate box.
+   */
+  private async recordConsent(
+    userId: string,
+    email: string,
+    dto: RegisterDto,
+  ) {
+    if (!dto.acceptedPolicies) return;
+    try {
+      const entries = [
+        {
+          userId,
+          action: 'CONSENT_TERMS_PRIVACY',
+          entity: 'User',
+          entityId: userId,
+          metadata: { policyVersion: POLICY_VERSION, source: 'register' },
+        },
+      ];
+      if (dto.marketingConsent) {
+        entries.push({
+          userId,
+          action: 'CONSENT_MARKETING',
+          entity: 'User',
+          entityId: userId,
+          metadata: { policyVersion: POLICY_VERSION, source: 'register' },
+        });
+      }
+      await this.prisma.auditLog.createMany({ data: entries });
+      if (dto.marketingConsent) {
+        await this.prisma.newsletterSubscriber.upsert({
+          where: { email },
+          create: { email },
+          update: { isActive: true, unsubscribedAt: null },
+        });
+      }
+    } catch (err) {
+      this.logger.error(
+        `Could not record consent for user ${userId}: ${
+          err instanceof Error ? err.message : String(err)
+        }`,
+      );
+    }
+  }
+
   async register(dto: RegisterDto) {
     const existing = await this.prisma.user.findUnique({
       where: { email: dto.email.toLowerCase() },
@@ -105,6 +158,8 @@ export class AuthService {
         phone: dto.phone,
       },
     });
+
+    await this.recordConsent(user.id, user.email, dto);
 
     const verifyToken = randomBytes(32).toString('hex');
     await this.prisma.emailVerificationToken.create({
