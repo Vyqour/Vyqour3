@@ -24,8 +24,8 @@ const faqs = [
     a: 'Yes. All online payments are processed securely through Razorpay. We never see or store your card, UPI, or bank details.',
   },
   {
-    q: 'When is shipping free?',
-    a: 'Orders of ₹499 and above ship free anywhere in India. Below that, a flat ₹69 shipping fee applies, shown clearly at checkout.',
+    q: 'How much is shipping?',
+    a: 'A flat shipping fee of INR 70 applies to every order within India, shown clearly at checkout. Free-shipping offers are announced on the site when they are available.',
   },
   {
     q: 'How do I track my order?',
@@ -74,4 +74,4 @@ export default function FaqPage() {
       </div>
     </div>
   );
-    }
+}
