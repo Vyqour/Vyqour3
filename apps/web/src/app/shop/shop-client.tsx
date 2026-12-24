@@ -208,8 +208,8 @@ export function ShopClient() {
             Price range
           </h3>
           <div className="mb-4 flex items-center justify-between text-sm">
-            <span>₹{priceRange[0].toLocaleString('en-IN')}</span>
-            <span>₹{priceRange[1].toLocaleString('en-IN')}</span>
+            <span>{priceRange[0].toLocaleString('en-IN')}</span>
+            <span>{priceRange[1].toLocaleString('en-IN')}</span>
           </div>
           <label className="mb-1 block text-xs text-muted-foreground" htmlFor="min-price-range">
             Minimum price
