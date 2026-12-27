@@ -63,8 +63,8 @@ export default function Page() {
         <p>
           If tracking has not updated or your order has not arrived within the communicated
           estimate, contact us at{' '}
-          <a href="mailto:vyqourofficial@gmail.com" className="text-primary-glow underline">
-            vyqourofficial@gmail.com
+          <a href="mailto:support@vyqour.com" className="text-primary-glow underline">
+            support@vyqour.com
           </a>{' '}
           with your order number. We will check the available courier information and work with
           our fulfilment or courier partner to investigate. Any delay does not remove remedies
@@ -90,8 +90,8 @@ export default function Page() {
         <h2 className="text-white text-lg font-medium">9. Contact</h2>
         <p>
           For shipping or delivery questions, email{' '}
-          <a href="mailto:vyqourofficial@gmail.com" className="text-primary-glow underline">
-            vyqourofficial@gmail.com
+          <a href="mailto:support@vyqour.com" className="text-primary-glow underline">
+            support@vyqour.com
           </a>
           . For unresolved consumer complaints, visit our{' '}
           <a href="/grievance-redressal" className="text-primary-glow underline">Grievance Redressal</a>{' '}
