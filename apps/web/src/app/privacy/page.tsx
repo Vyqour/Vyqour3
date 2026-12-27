@@ -46,7 +46,7 @@ export default function Page() {
         <ul className="list-disc space-y-2 pl-5">
           <li><strong className="text-white">Payment providers, including Razorpay:</strong> to process payments and eligible refunds.</li>
           <li><strong className="text-white">Fulfilment and delivery partners, including Qikink and its courier partners where applicable:</strong> to prepare, dispatch and deliver orders and provide tracking. They receive your name, delivery address, phone number and the items ordered.</li>
-          <li><strong className="text-white">Technology providers that operate our website:</strong> website hosting (Netlify, Render), database (Neon), image storage (Cloudinary), email delivery (Resend) and Google when you choose to sign in with Google. They process data on our behalf to run the service.</li>
+          <li><strong className="text-white">Technology providers that operate our website:</strong> website hosting and security (Cloudflare), application server (Render), database (Neon), image storage (Cloudinary), email delivery (Resend) and Google when you choose to sign in with Google. They process data on our behalf to run the service.</li>
           <li><strong className="text-white">Authorities and professional advisers:</strong> where disclosure is required by law or reasonably necessary to establish, exercise or defend legal claims.</li>
         </ul>
         <p>We do not sell your personal information to third parties for their independent marketing.</p>
