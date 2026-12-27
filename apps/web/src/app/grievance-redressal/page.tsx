@@ -11,17 +11,19 @@ export const metadata: Metadata = {
 const officerName = process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER_NAME || 'Rama Nand Minz';
 const officerPhone = process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER_PHONE || '+91 8252698447';
 const grievanceEmail = process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL || 'support@vyqour.com';
+const address =
+  process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
+  'Near Light House Project, Sector 1, Dhurwa, Ranchi, Jharkhand 834004';
 const legalName = process.env.NEXT_PUBLIC_BUSINESS_LEGAL_NAME;
-const address = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS;
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE;
 
 export default function GrievanceRedressalPage() {
   const rows: Array<[string, string | undefined]> = [
     ['Name', officerName],
     ['Designation', 'Grievance Officer'],
-    ['Business', 'VYQOUR'],
+    ['Business', 'VYQOUR (online store)'],
     ['Legal business name', legalName],
-    ['Business address', address || 'Online-only business (no physical store)'],
+    ['Business address', address],
     ['Grievance email', grievanceEmail],
     ['Grievance Officer phone', officerPhone],
     ['Customer care email', 'support@vyqour.com'],

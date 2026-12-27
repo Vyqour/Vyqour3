@@ -5,10 +5,13 @@ export const metadata: Metadata = {
   description: 'Terms governing purchases and use of the VYQOUR website.',
 };
 
-// Optional details, set with environment variables on the hosting dashboard.
-// A line is shown only when a value exists, so no placeholder text is ever shown.
+// Defaults are the published business details. They can be overridden with
+// environment variables on the hosting dashboard. A line is shown only when a
+// value exists, so no placeholder text is ever shown.
 const legalName = process.env.NEXT_PUBLIC_BUSINESS_LEGAL_NAME;
-const address = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS;
+const address =
+  process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
+  'Near Light House Project, Sector 1, Dhurwa, Ranchi, Jharkhand 834004';
 
 export default function Page() {
   return (
@@ -18,14 +21,11 @@ export default function Page() {
       <div className="prose-invert-custom mt-8 max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
         <p>Last updated: December 2026</p>
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-          <p><strong className="text-white">Business / brand:</strong> VYQOUR</p>
+          <p><strong className="text-white">Business / brand:</strong> VYQOUR (online store)</p>
           {legalName && (
             <p><strong className="text-white">Legal name of business operator:</strong> {legalName}</p>
           )}
-          <p>
-            <strong className="text-white">Business address:</strong>{' '}
-            {address || 'Online-only business (no physical store)'}
-          </p>
+          <p><strong className="text-white">Business address:</strong> {address}</p>
           <p><strong className="text-white">Website:</strong> vyqour.com</p>
           <p><strong className="text-white">Customer care email:</strong> support@vyqour.com</p>
         </div>
