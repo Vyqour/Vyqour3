@@ -20,30 +20,17 @@ export class ContactService {
 
   async submit(input: ContactInput) {
     const adminEmail =
-      this.config.get<string>('admin.email') || 'vyqourofficial@gmail.com';
-    const safe = {
-      name: escapeHtml(input.name),
-      email: escapeHtml(input.email),
-      subject: escapeHtml(input.subject),
-      message: escapeHtml(input.message).replace(/\n/g, '<br/>'),
-    };
+      this.config.get<string>('admin.email') || 'support@vyqour.com';
 
     this.logger.log(
       `Contact message received from ${input.email}: ${input.subject}`,
     );
-    // Fire-and-forget: never make the visitor wait on SMTP for this response.
-    // If SMTP is slow/down, MailService logs the failure — message content is also logged above.
-    this.mail.sendContactMessage(adminEmail, safe).catch(() => undefined);
+    // Fire-and-forget: never make the visitor wait on the mail provider for this response.
+    // MailService escapes all customer text before it goes into the HTML email,
+    // so the raw values are passed here (escaping twice would garble the text and
+    // the reply-to address).
+    this.mail.sendContactMessage(adminEmail, input).catch(() => undefined);
 
     return { success: true, message: 'Message sent — we will reply soon.' };
   }
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 }

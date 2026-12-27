@@ -7,7 +7,7 @@ export default function AdminSettingsPage() {
       <p>Currency: INR</p>
       <p>Flat shipping: 70 (set with SHIPPING_FLAT on the API)</p>
       <p>Free shipping minimum: off by default (set with FREE_SHIPPING_MIN on the API)</p>
-      <p>Support: vyqourofficial@gmail.com</p>
+      <p>Support: support@vyqour.com</p>
       <p className="pt-4">Configure environment variables on the API for SMTP, Cloudinary, Razorpay, Google OAuth, and Sentry.</p>
     </div>
   );
