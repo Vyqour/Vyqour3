@@ -10,12 +10,12 @@ const items = [
   {
     icon: Truck,
     title: 'India-wide Delivery',
-    body: 'Fast shipping across India. Free over 1,999. COD available.',
+    body: 'Delivery across India. The shipping fee is shown clearly at checkout. COD available.',
   },
   {
     icon: RefreshCcw,
-    title: 'Easy Returns',
-    body: 'Hassle-free returns on eligible items. See our refund policy for details.',
+    title: 'Damage Protection',
+    body: 'Free replacement for damaged, defective or wrong items. See our refund policy for details.',
   },
   {
     icon: Shield,

@@ -18,6 +18,16 @@ const internalApiOrigin = (
   'http://127.0.0.1:4000'
 ).replace(/\/+$/, '');
 
+// Basic browser protections for every page. A Content-Security-Policy is not set
+// here on purpose: it needs to be tested together with Razorpay checkout and
+// Google sign-in first (start with Content-Security-Policy-Report-Only).
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+];
+
 const nextConfig: NextConfig = {
   images: {
     dangerouslyAllowSVG: true,
@@ -28,6 +38,9 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
     ],
+  },
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders }];
   },
   async rewrites() {
     return [
