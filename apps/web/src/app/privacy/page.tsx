@@ -99,8 +99,8 @@ export default function Page() {
         </ul>
         <p>
           Send privacy requests to{' '}
-          <a href="mailto:vyqourofficial@gmail.com" className="text-primary-glow underline">
-            vyqourofficial@gmail.com
+          <a href="mailto:support@vyqour.com" className="text-primary-glow underline">
+            support@vyqour.com
           </a>
           . Please describe your request and provide enough information for us to verify it. Do not
           email passwords, full card numbers or UPI PINs.
@@ -133,8 +133,8 @@ export default function Page() {
         <h2 className="text-white text-lg font-medium">12. Contact</h2>
         <p>
           For privacy questions or requests, contact VYQOUR at{' '}
-          <a href="mailto:vyqourofficial@gmail.com" className="text-primary-glow underline">
-            vyqourofficial@gmail.com
+          <a href="mailto:support@vyqour.com" className="text-primary-glow underline">
+            support@vyqour.com
           </a>
           . For a consumer complaint, you may also use our{' '}
           <a href="/grievance-redressal" className="text-primary-glow underline">Grievance Redressal</a>{' '}
