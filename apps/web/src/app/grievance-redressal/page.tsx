@@ -5,27 +5,28 @@ export const metadata: Metadata = {
   description: 'How to raise a grievance with VYQOUR.',
 };
 
-// Details are read from environment variables so they can be set on the hosting
-// dashboard without a code change. A line is shown only when its value is set,
-// so the page never shows placeholder text to customers.
-const officerName = process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER_NAME;
+// Defaults are the published contact details. Each can be overridden with an
+// environment variable on the hosting dashboard. A line is shown only when it
+// has a value, so the page never shows placeholder text to customers.
+const officerName = process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER_NAME || 'Rama Nand Minz';
+const officerPhone = process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER_PHONE || '+91 8252698447';
+const grievanceEmail = process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL || 'support@vyqour.com';
+const address =
+  process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
+  'Near Light House Project, Sector 1, Dhurwa, Ranchi, Jharkhand 834004';
 const legalName = process.env.NEXT_PUBLIC_BUSINESS_LEGAL_NAME;
-const address = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS;
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE;
-const officerPhone = process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER_PHONE;
-const grievanceEmail =
-  process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL || 'vyqourofficial@gmail.com';
 
 export default function GrievanceRedressalPage() {
   const rows: Array<[string, string | undefined]> = [
     ['Name', officerName],
     ['Designation', 'Grievance Officer'],
-    ['Business', 'VYQOUR'],
+    ['Business', 'VYQOUR (online store)'],
     ['Legal business name', legalName],
     ['Business address', address],
     ['Grievance email', grievanceEmail],
     ['Grievance Officer phone', officerPhone],
-    ['Customer care email', 'vyqourofficial@gmail.com'],
+    ['Customer care email', 'support@vyqour.com'],
     ['Customer care phone', supportPhone],
   ];
 

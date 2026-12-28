@@ -37,8 +37,8 @@ export default function Page() {
         <h2 className="text-white text-lg font-medium">2. How to report a problem</h2>
         <p>
           Please email{' '}
-          <a href="mailto:vyqourofficial@gmail.com" className="text-primary-glow underline">
-            vyqourofficial@gmail.com
+          <a href="mailto:support@vyqour.com" className="text-primary-glow underline">
+            support@vyqour.com
           </a>{' '}
           with your order number, a description of the issue and your preferred contact details.
           Please notify us as soon as reasonably possible after delivery; reporting within 7 days
@@ -67,8 +67,8 @@ export default function Page() {
         <h2 className="text-white text-lg font-medium">5. Order cancellations</h2>
         <p>
           If you wish to cancel an order, contact us as soon as possible at{' '}
-          <a href="mailto:vyqourofficial@gmail.com" className="text-primary-glow underline">
-            vyqourofficial@gmail.com
+          <a href="mailto:support@vyqour.com" className="text-primary-glow underline">
+            support@vyqour.com
           </a>{' '}
           and include your order number. We will check whether production or dispatch has started.
           A cancellation may not be possible after an item has entered production or has been
@@ -100,8 +100,8 @@ export default function Page() {
         <h2 className="text-white text-lg font-medium">8. Contact and grievances</h2>
         <p>
           For return, refund or cancellation requests, email{' '}
-          <a href="mailto:vyqourofficial@gmail.com" className="text-primary-glow underline">
-            vyqourofficial@gmail.com
+          <a href="mailto:support@vyqour.com" className="text-primary-glow underline">
+            support@vyqour.com
           </a>
           . If your concern is not resolved through customer support, you may raise a formal
           complaint through our{' '}

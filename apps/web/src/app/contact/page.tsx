@@ -21,9 +21,9 @@ export default function ContactPage() {
             Order help, collaborations, or press — we read every message.
           </p>
           <div className="mt-8 space-y-3 text-sm text-muted-foreground">
-            <p>Email: vyqourofficial@gmail.com</p>
+            <p>Email: support@vyqour.com</p>
             <p>Hours: Mon–Sat, 10:00–18:00 IST</p>
-            <p>Based in India</p>
+            <p>Online-only brand based in India</p>
           </div>
         </div>
         <form
@@ -65,4 +65,4 @@ export default function ContactPage() {
       </div>
     </div>
   );
-          }
+}

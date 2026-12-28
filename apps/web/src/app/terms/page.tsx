@@ -5,24 +5,30 @@ export const metadata: Metadata = {
   description: 'Terms governing purchases and use of the VYQOUR website.',
 };
 
+// Defaults are the published business details. They can be overridden with
+// environment variables on the hosting dashboard. A line is shown only when a
+// value exists, so no placeholder text is ever shown.
+const legalName = process.env.NEXT_PUBLIC_BUSINESS_LEGAL_NAME;
+const address =
+  process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
+  'Near Light House Project, Sector 1, Dhurwa, Ranchi, Jharkhand 834004';
+
 export default function Page() {
   return (
     <div className="container-px py-10 md:py-14">
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary-glow">Legal</p>
       <h1 className="mt-2 text-3xl font-medium md:text-4xl">Terms &amp; Conditions</h1>
       <div className="prose-invert-custom mt-8 max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
-        <p>Last updated: November 2026</p>
+        <p>Last updated: December 2026</p>
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-          <p><strong className="text-white">Business / brand:</strong> VYQOUR</p>
-          <p><strong className="text-white">Legal name of business operator:</strong> [PLACEHOLDER: Insert verified legal name]</p>
-          <p><strong className="text-white">Principal business address:</strong> [PLACEHOLDER: Insert complete business address]</p>
+          <p><strong className="text-white">Business / brand:</strong> VYQOUR (online store)</p>
+          {legalName && (
+            <p><strong className="text-white">Legal name of business operator:</strong> {legalName}</p>
+          )}
+          <p><strong className="text-white">Business address:</strong> {address}</p>
           <p><strong className="text-white">Website:</strong> vyqour.com</p>
-          <p><strong className="text-white">Customer care email:</strong> vyqourofficial@gmail.com</p>
+          <p><strong className="text-white">Customer care email:</strong> support@vyqour.com</p>
         </div>
-        <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-amber-200">
-          Setup reminder: Replace the legal name and address placeholders with verified business
-          information before publishing this policy.
-        </p>
         <p>
           These Terms &amp; Conditions (&quot;Terms&quot;) govern your access to and use of the VYQOUR website
           and purchases made through it. &quot;VYQOUR&quot;, &quot;we&quot;, &quot;us&quot; and &quot;our&quot; refer to the business
@@ -147,8 +153,8 @@ export default function Page() {
         <h2 className="text-white text-lg font-medium">14. Contact</h2>
         <p>
           For questions about these Terms or an order, contact{' '}
-          <a href="mailto:vyqourofficial@gmail.com" className="text-primary-glow underline">
-            vyqourofficial@gmail.com
+          <a href="mailto:support@vyqour.com" className="text-primary-glow underline">
+            support@vyqour.com
           </a>
           . For formal consumer complaints, visit our{' '}
           <a href="/grievance-redressal" className="text-primary-glow underline">Grievance Redressal</a>{' '}

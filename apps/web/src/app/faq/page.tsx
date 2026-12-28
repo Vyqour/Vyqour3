@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     q: 'How can I contact VYQOUR?',
-    a: 'Email us at vyqourofficial@gmail.com — our small founder-run team personally reads and replies to every message.',
+    a: 'Email us at support@vyqour.com — our small founder-run team personally reads and replies to every message.',
   },
 ];
 

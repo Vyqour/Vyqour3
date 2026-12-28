@@ -66,8 +66,8 @@ export function Hero() {
               <p>GSM fabrics</p>
             </div>
             <div>
-              <p className="text-xl font-medium text-white">499+</p>
-              <p>Free shipping</p>
+              <p className="text-xl font-medium text-white">Pan-India</p>
+              <p>Delivery</p>
             </div>
             <div>
               <p className="text-xl font-medium text-white">COD</p>
