@@ -22,9 +22,8 @@ export class ContactService {
     const adminEmail =
       this.config.get<string>('admin.email') || 'support@vyqour.com';
 
-    this.logger.log(
-      `Contact message received from ${input.email}: ${input.subject}`,
-    );
+    // Privacy: do not write the sender's email, name or subject to the logs.
+    this.logger.log('Contact message received');
     // Fire-and-forget: never make the visitor wait on the mail provider for this response.
     // MailService escapes all customer text before it goes into the HTML email,
     // so the raw values are passed here (escaping twice would garble the text and

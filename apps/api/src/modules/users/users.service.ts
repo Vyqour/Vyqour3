@@ -151,7 +151,10 @@ export class UsersService {
   /**
    * DPDP right to erasure. Personal details are removed or anonymised.
    * Orders (and the addresses they ship to) are kept only because tax and
-   * accounting law requires us to keep transaction records.
+   * accounting law requires us to keep transaction records. Technical copies
+   * of the customer's details that were sent to the fulfilment partner are
+   * cleared right away for finished orders; copies for orders still in
+   * progress are cleared by the retention job once the order is finished.
    */
   async deleteAccount(userId: string) {
     const user = await this.prisma.user.findUnique({
@@ -204,6 +207,29 @@ export class UsersService {
       this.prisma.emailVerificationToken.deleteMany({
         where: { email: originalEmail },
       }),
+      // Copies held in the technical tables for this customer's finished orders.
+      this.prisma.$executeRaw`
+        UPDATE "qikink_api_logs" SET "requestBody" = NULL, "responseBody" = NULL
+        WHERE "orderId" IN (
+          SELECT "id" FROM "orders"
+          WHERE "userId" = ${userId}
+            AND "status"::text IN ('DELIVERED', 'CANCELLED', 'REFUNDED', 'RETURNED'))`,
+      this.prisma.$executeRaw`
+        UPDATE "qikink_jobs" SET "payload" = NULL, "result" = NULL
+        WHERE "orderId" IN (
+          SELECT "id" FROM "orders"
+          WHERE "userId" = ${userId}
+            AND "status"::text IN ('DELIVERED', 'CANCELLED', 'REFUNDED', 'RETURNED'))`,
+      this.prisma.$executeRaw`
+        UPDATE "qikink_webhook_events" SET "payload" = '{}'::jsonb
+        WHERE "orderId" IN (
+          SELECT "id" FROM "orders"
+          WHERE "userId" = ${userId}
+            AND "status"::text IN ('DELIVERED', 'CANCELLED', 'REFUNDED', 'RETURNED'))`,
+      this.prisma.$executeRaw`
+        UPDATE "orders" SET "qikinkPayload" = NULL, "qikinkResponse" = NULL
+        WHERE "userId" = ${userId}
+          AND "status"::text IN ('DELIVERED', 'CANCELLED', 'REFUNDED', 'RETURNED')`,
       this.prisma.auditLog.create({
         data: {
           userId,
