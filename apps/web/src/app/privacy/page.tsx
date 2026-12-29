@@ -83,8 +83,11 @@ export default function Page() {
           remove your profile, phone number, wishlist, cart, notifications and saved addresses that
           are not tied to an order. We keep records of past orders, including the delivery address
           used, only for as long as tax, accounting and consumer-protection law requires, or to
-          resolve disputes, and we do not use them for anything else. When information is no longer
-          required, we delete or de-identify it.
+          resolve disputes, and we do not use them for anything else. Technical copies of order
+          details exchanged with our fulfilment partner (such as request logs and delivery-status
+          messages) are cleared automatically after 30 to 90 days, and straight away for finished
+          orders when you delete your account. When information is no longer required, we delete
+          or de-identify it.
         </p>
 
         <h2 className="text-white text-lg font-medium">8. Your rights and how to use them</h2>
