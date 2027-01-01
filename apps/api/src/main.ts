@@ -127,23 +127,33 @@ async function bootstrap() {
     }),
   );
 
-  const swagger = new DocumentBuilder()
-    .setTitle('VYQOUR API')
-    .setDescription(
-      'Premium Print-on-Demand Fashion Store API · Qikink + Razorpay',
-    )
-    .setVersion('1.1')
-    .addBearerAuth()
-    .addCookieAuth('access_token')
-    .build();
-  const document = SwaggerModule.createDocument(app, swagger);
-  SwaggerModule.setup(`${prefix}/docs`, app, document);
+  // The interactive API docs list every endpoint (admin ones included), so they
+  // are only served outside production. Set ENABLE_SWAGGER=true to turn them on
+  // deliberately in production.
+  const swaggerEnabled =
+    process.env.ENABLE_SWAGGER === 'true' ||
+    process.env.NODE_ENV !== 'production';
+  if (swaggerEnabled) {
+    const swagger = new DocumentBuilder()
+      .setTitle('VYQOUR API')
+      .setDescription(
+        'Premium Print-on-Demand Fashion Store API · Qikink + Razorpay',
+      )
+      .setVersion('1.1')
+      .addBearerAuth()
+      .addCookieAuth('access_token')
+      .build();
+    const document = SwaggerModule.createDocument(app, swagger);
+    SwaggerModule.setup(`${prefix}/docs`, app, document);
+  }
 
   const port = config.get<number>('port') || 4000;
   // Listen on 0.0.0.0 so Codespaces port forwarding can reach the process
   await app.listen(port, '0.0.0.0');
   logger.log(`VYQOUR API running on http://0.0.0.0:${port}/${prefix}`);
-  logger.log(`Swagger docs: http://localhost:${port}/${prefix}/docs`);
+  if (swaggerEnabled) {
+    logger.log(`Swagger docs: http://localhost:${port}/${prefix}/docs`);
+  }
   logger.log(
     `CORS allowlist (+ localhost/Codespaces dynamic): ${corsOrigins.join(', ')}`,
   );
